@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e11d48",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Gusto Admin - Staff Management</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { background-color: rgba(225, 29, 72, 0.1); color: #e11d48; border-right: 4px solid #e11d48; }
+        .sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <div>
+                    <h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight italic">Gusto <span class="text-primary italic">Admin</span></h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs">SaaS Management</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="orders.html">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-medium">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="menu.html">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="text-sm font-medium">Menu Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="inventory.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-medium">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reservations.html">
+                <span class="material-symbols-outlined">event_seat</span>
+                <span class="text-sm font-medium">Reservations</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="customers.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Customers</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg active-nav" href="staff.html">
+                <span class="material-symbols-outlined">badge</span>
+                <span class="text-sm font-bold">Staff Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reports.html">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <span class="text-sm font-medium">Reports & Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="deals.html">
+                <span class="material-symbols-outlined">sell</span>
+                <span class="text-sm font-medium">Deals & Discounts</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="location.href='login.html'" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-sm font-bold">logout</span>
+                <span class="text-sm font-bold">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="h-20 flex items-center justify-between px-4 md:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+            <div class="flex items-center gap-4 md:gap-8 flex-1">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all active:scale-90">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-slate-900 dark:text-white font-bold text-lg md:text-xl whitespace-nowrap overflow-hidden text-ellipsis">Staff</h2>
+                <div class="relative w-full max-w-md hidden sm:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input type="text" placeholder="Search staff..." class="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+                </div>
+            </div>
+            <div class="flex items-center gap-2 md:gap-6 ml-4">
+                <button class="bg-primary hover:bg-primary/90 text-white p-2.5 md:px-6 md:py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-lg shadow-primary/20 active:scale-95">
+                    <span class="material-symbols-outlined text-lg">add</span> <span class="hidden md:inline">Add Staff</span>
+                </button>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2 hidden md:block"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-black text-slate-900 dark:text-white leading-tight">Oneeb Arif</p>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Store Manager</p>
+                    </div>
+                    <div class="size-10 md:size-11 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm relative group cursor-pointer hover:scale-105 transition-all">
+                        <img src="assets/profiles/oneeb.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto bg-slate-50/50 dark:bg-background-dark p-4 md:p-8">
+            <div class="max-w-7xl mx-auto space-y-6 md:space-y-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white tracking-tighter mb-1">Staff Management</h3>
+                        <p class="text-sm font-bold text-slate-400">Manage your restaurant team roles, permissions, and status.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="size-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 hover:text-primary transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-lg">download</span>
+                        </button>
+                        <button class="size-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 hover:text-primary transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-lg">print</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Staff Directory Table -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="overflow-x-auto w-full">
+                        <table class="w-full text-left border-collapse min-w-[900px]">
+                            <thead class="bg-slate-50/50 dark:bg-slate-800/50 text-slate-400 text-[11px] font-black uppercase tracking-[0.2em] border-b border-slate-100 dark:border-slate-800">
+                                <tr>
+                                    <th class="px-8 py-6">Staff Name</th>
+                                    <th class="px-8 py-6">Role</th>
+                                    <th class="px-8 py-6">Email & Phone</th>
+                                    <th class="px-8 py-6">Status</th>
+                                    <th class="px-8 py-6">Last Login</th>
+                                    <th class="px-8 py-6 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                                <!-- Staff Member 1 -->
+                                <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/20 transition-colors group">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-12 rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm">
+                                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">David Martinez</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">ID: #ST-0042</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="bg-primary/10 text-primary text-[10px] font-black px-3 py-1.5 rounded-lg uppercase">Admin</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1">
+                                            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">david.m@gustro.com</p>
+                                            <p class="text-[11px] font-medium text-slate-400">+1 (555) 234-5678</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-2">
+                                            <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                                            <span class="text-[11px] font-black text-primary uppercase">Active</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-bold text-slate-400 italic">2 mins ago</p>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-primary transition-all active:scale-95">
+                                                <span class="material-symbols-outlined text-lg">edit</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl text-slate-400 hover:text-red-500 transition-all active:scale-95">
+                                                <span class="material-symbols-outlined text-lg">delete</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-900 transition-all active:scale-95">
+                                                <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Staff Member 2 -->
+                                <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/20 transition-colors group border-t border-slate-50 dark:border-slate-800/50">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-12 rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm">
+                                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">Sarah Jenkins</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">ID: #ST-0056</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-black px-3 py-1.5 rounded-lg uppercase">Manager</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1">
+                                            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">s.jenkins@gustro.com</p>
+                                            <p class="text-[11px] font-medium text-slate-400">+1 (555) 345-6789</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-2">
+                                            <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                                            <span class="text-[11px] font-black text-primary uppercase">Active</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-bold text-slate-400 italic">4 hours ago</p>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-primary transition-all">
+                                                <span class="material-symbols-outlined text-lg">edit</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl text-slate-400 hover:text-red-500 transition-all">
+                                                <span class="material-symbols-outlined text-lg">delete</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-900 transition-all">
+                                                <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Staff Member 3 -->
+                                <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/20 transition-colors group border-t border-slate-50 dark:border-slate-800/50">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-12 rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm">
+                                                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">Chef Marco Polo</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">ID: #ST-0031</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="bg-slate-100 dark:bg-slate-800 text-slate-400 text-[10px] font-black px-3 py-1.5 rounded-lg uppercase">Kitchen</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1">
+                                            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">marco.kitchen@gustro.com</p>
+                                            <p class="text-[11px] font-medium text-slate-400">+1 (555) 987-6543</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-2">
+                                            <span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                                            <span class="text-[11px] font-black text-primary uppercase">Active</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-bold text-slate-400 italic">Yesterday, 11:30 PM</p>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-primary transition-all">
+                                                <span class="material-symbols-outlined text-lg">edit</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl text-slate-400 hover:text-red-500 transition-all">
+                                                <span class="material-symbols-outlined text-lg">delete</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-900 transition-all">
+                                                <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Staff Member 4 -->
+                                <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/20 transition-colors group border-t border-slate-50 dark:border-slate-800/50">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-12 rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm relative grayscale group-hover:grayscale-0 transition-all">
+                                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">James Wilson</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">ID: #ST-0128</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 text-[10px] font-black px-3 py-1.5 rounded-lg uppercase">Delivery</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1">
+                                            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">j.wilson@gustro.com</p>
+                                            <p class="text-[11px] font-medium text-slate-400">+1 (555) 456-7890</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-2">
+                                            <span class="size-2 rounded-full bg-slate-400"></span>
+                                            <span class="text-[11px] font-black text-slate-400 uppercase">Inactive</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-bold text-slate-400 italic">3 days ago</p>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-primary transition-all">
+                                                <span class="material-symbols-outlined text-lg">edit</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl text-slate-400 hover:text-red-500 transition-all">
+                                                <span class="material-symbols-outlined text-lg">delete</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-900 transition-all">
+                                                <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- Staff Member 5 -->
+                                <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/20 transition-colors group border-t border-slate-50 dark:border-slate-800/50">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-12 rounded-3xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm">
+                                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" class="w-full h-full object-cover">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">Elena Rodriguez</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">ID: #ST-0089</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="bg-cyan-50 dark:bg-cyan-900/20 text-cyan-600 text-[10px] font-black px-3 py-1.5 rounded-lg uppercase">Inventory</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1">
+                                            <p class="text-sm font-bold text-slate-600 dark:text-slate-300">elena.r@gustro.com</p>
+                                            <p class="text-[11px] font-medium text-slate-400">+1 (555) 567-8901</p>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-2">
+                                            <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                            <span class="text-[11px] font-black text-emerald-600 uppercase">Active</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-bold text-slate-400 italic">10 mins ago</p>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-primary transition-all">
+                                                <span class="material-symbols-outlined text-lg">edit</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl text-slate-400 hover:text-red-500 transition-all">
+                                                <span class="material-symbols-outlined text-lg">delete</span>
+                                            </button>
+                                            <button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl text-slate-400 hover:text-slate-900 transition-all">
+                                                <span class="material-symbols-outlined text-lg">admin_panel_settings</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Footer / Pagination -->
+                    <div class="px-8 py-6 bg-slate-50/50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Showing <span class="text-slate-900 dark:text-white">5</span> of <span class="text-slate-900 dark:text-white">24</span> staff members</p>
+                        <div class="flex items-center gap-2">
+                            <button class="px-4 py-2 rounded-xl text-[11px] font-black uppercase text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-all">Previous</button>
+                            <button class="size-8 rounded-lg bg-primary text-white text-[11px] font-black">1</button>
+                            <button class="size-8 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-400 text-[11px] font-black transition-all">2</button>
+                            <button class="size-8 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-slate-400 text-[11px] font-black transition-all">3</button>
+                            <button class="px-4 py-2 rounded-xl text-[11px] font-black uppercase text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 transition-all">Next</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KPI Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4 group hover:shadow-xl transition-all">
+                        <div class="size-14 bg-primary/10 rounded-3xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-2xl font-black">group</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Total Staff</p>
+                            <h3 class="text-2xl font-black text-slate-900 dark:text-white">24</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4 group hover:shadow-xl transition-all">
+                        <div class="size-14 bg-emerald-50 dark:bg-emerald-900/20 rounded-3xl flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-2xl font-black">check_circle</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Active Now</p>
+                            <h3 class="text-2xl font-black text-slate-900 dark:text-white">18</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4 group hover:shadow-xl transition-all">
+                        <div class="size-14 bg-cyan-50 dark:bg-cyan-900/20 rounded-3xl flex items-center justify-center text-cyan-600 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-2xl font-black">local_shipping</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Delivery Team</p>
+                            <h3 class="text-2xl font-black text-slate-900 dark:text-white">6</h3>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm flex items-center gap-4 group hover:shadow-xl transition-all">
+                        <div class="size-14 bg-orange-50 dark:bg-orange-900/20 rounded-3xl flex items-center justify-center text-orange-600 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-2xl font-black">restaurant</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Kitchen Staff</p>
+                            <h3 class="text-2xl font-black text-slate-900 dark:text-white">9</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                <p>© 2024 Gusto Admin Management System</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

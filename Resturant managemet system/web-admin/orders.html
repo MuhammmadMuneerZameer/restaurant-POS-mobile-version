@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e11d48",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Gusto Admin - Orders</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { background-color: rgba(225, 29, 72, 0.1); color: #e11d48; border-right: 4px solid #e11d48; }
+        .sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <div>
+                    <h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight italic">Gusto <span class="text-primary italic">Admin</span></h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs">SaaS Management</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg active-nav" href="orders.html">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-bold">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="menu.html">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="text-sm font-medium">Menu Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="inventory.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-medium">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reservations.html">
+                <span class="material-symbols-outlined">event_seat</span>
+                <span class="text-sm font-medium">Reservations</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="customers.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Customers</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="staff.html">
+                <span class="material-symbols-outlined">badge</span>
+                <span class="text-sm font-medium">Staff Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reports.html">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <span class="text-sm font-medium">Reports & Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="deals.html">
+                <span class="material-symbols-outlined">sell</span>
+                <span class="text-sm font-medium">Deals & Discounts</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="location.href='login.html'" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-sm font-bold">logout</span>
+                <span class="text-sm font-bold">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="h-20 flex items-center justify-between px-4 md:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+            <div class="flex items-center gap-4 md:gap-6 flex-1">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all active:scale-90">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-slate-900 dark:text-white font-bold text-lg md:text-xl whitespace-nowrap overflow-hidden text-ellipsis">Orders</h2>
+                <div class="relative w-full max-w-md hidden sm:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input type="text" placeholder="Search orders..." class="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+                </div>
+            </div>
+            <div class="flex items-center gap-2 md:gap-6 ml-4">
+                <button class="bg-primary hover:bg-primary/90 text-white p-2.5 md:px-6 md:py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-lg shadow-primary/20 active:scale-95" onclick="location.href='#'">
+                    <span class="material-symbols-outlined text-lg">add</span> <span class="hidden md:inline">New Order</span>
+                </button>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2 hidden md:block"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-black text-slate-900 dark:text-white leading-tight">Oneeb Arif</p>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Store Manager</p>
+                    </div>
+                    <div class="size-10 md:size-11 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm relative group cursor-pointer hover:scale-105 transition-all">
+                        <img src="assets/profiles/oneeb.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto bg-slate-50/50 dark:bg-background-dark p-4 md:p-8">
+            <div class="max-w-7xl mx-auto space-y-6 md:space-y-8">
+                <div>
+                    <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2">Orders Management</h2>
+                    <p class="text-slate-500 dark:text-slate-400 font-medium">Real-time order tracking and management dashboard.</p>
+                </div>
+
+                <!-- Status Tabs -->
+                <div class="flex flex-col gap-6">
+                    <div class="flex gap-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto pb-px">
+                        <button class="pb-4 text-sm font-bold text-primary border-b-2 border-primary whitespace-nowrap">All Orders</button>
+                        <button class="pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap transition-all active:scale-95">Pending</button>
+                        <button class="pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap transition-all active:scale-95">Preparing</button>
+                        <button class="pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap transition-all active:scale-95">Ready</button>
+                        <button class="pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap transition-all active:scale-95">Out for Delivery</button>
+                        <button class="pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap transition-all active:scale-95">Completed</button>
+                        <button class="pb-4 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap transition-all active:scale-95 italic text-red-400">Cancelled</button>
+                    </div>
+
+                    <!-- Time Filter Pills -->
+                    <div class="flex gap-3">
+                        <button class="px-5 py-2 rounded-full bg-primary text-white text-xs font-bold shadow-md shadow-primary/10 active:scale-95 transition-all">Today</button>
+                        <button class="px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold transition-all border border-slate-200 dark:border-slate-700 active:scale-95">Yesterday</button>
+                        <button class="px-5 py-2 rounded-full bg-white dark:bg-slate-800 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-bold transition-all border border-slate-200 dark:border-slate-700 active:scale-95">This Week</button>
+                    </div>
+                </div>
+
+                <!-- Orders Table -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="overflow-x-auto w-full">
+                        <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead>
+                                <tr class="bg-slate-50/50 dark:bg-slate-800/50 text-slate-400 text-[11px] font-bold uppercase tracking-widest border-b border-slate-100 dark:border-slate-800">
+                                    <th class="px-8 py-5">Order ID</th>
+                                    <th class="px-8 py-5">Customer</th>
+                                    <th class="px-8 py-5">Type</th>
+                                    <th class="px-8 py-5">Items</th>
+                                    <th class="px-8 py-5">Total</th>
+                                    <th class="px-8 py-5">Time</th>
+                                    <th class="px-8 py-5">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer group">
+                                    <td class="px-8 py-5 font-bold text-slate-900 dark:text-white">#ORD-1234</td>
+                                    <td class="px-8 py-5 font-medium text-slate-600 dark:text-slate-300">Haris Khan</td>
+                                    <td class="px-8 py-5">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-sm">delivery_dining</span> Delivery
+                                        </span>
+                                    </td>
+                                    <td class="px-8 py-5 text-slate-400 text-sm">2x Truffle Burger, 1x ...</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 1,850.00</td>
+                                    <td class="px-8 py-5 text-slate-500 dark:text-slate-400 font-medium">12:30 PM</td>
+                                    <td class="px-8 py-5">
+                                        <span class="px-3 py-1 rounded-lg text-[10px] font-black bg-primary/10 text-primary uppercase tracking-wider">Pending</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+                                    <td class="px-8 py-5 font-bold text-slate-900 dark:text-white">#ORD-1235</td>
+                                    <td class="px-8 py-5 font-medium text-slate-600 dark:text-slate-300">Zainab Bibi</td>
+                                    <td class="px-8 py-5">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-sm">restaurant</span> Dine-in
+                                        </span>
+                                    </td>
+                                    <td class="px-8 py-5 text-slate-400 text-sm">1x Lobster Pasta, 1x ...</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 4,800.00</td>
+                                    <td class="px-8 py-5 text-slate-500 dark:text-slate-400 font-medium">12:35 PM</td>
+                                    <td class="px-8 py-5">
+                                        <span class="px-3 py-1 rounded-lg text-[10px] font-black bg-primary/10 text-primary uppercase tracking-wider">Preparing</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+                                    <td class="px-8 py-5 font-bold text-slate-900 dark:text-white">#ORD-1236</td>
+                                    <td class="px-8 py-5 font-medium text-slate-600 dark:text-slate-300">Ahmed Ali</td>
+                                    <td class="px-8 py-5">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-sm">shopping_basket</span> Takeaway
+                                        </span>
+                                    </td>
+                                    <td class="px-8 py-5 text-slate-400 text-sm">3x Pepperoni Pizza, ...</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 2,450.00</td>
+                                    <td class="px-8 py-5 text-slate-500 dark:text-slate-400 font-medium">12:20 PM</td>
+                                    <td class="px-8 py-5">
+                                        <span class="px-3 py-1 rounded-lg text-[10px] font-black bg-primary text-white uppercase tracking-wider">Ready</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+                                    <td class="px-8 py-5 font-bold text-slate-900 dark:text-white">#ORD-1237</td>
+                                    <td class="px-8 py-5 font-medium text-slate-600 dark:text-slate-300">Fatima Zehra</td>
+                                    <td class="px-8 py-5">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-sm">delivery_dining</span> Delivery
+                                        </span>
+                                    </td>
+                                    <td class="px-8 py-5 text-slate-400 text-sm">1x Garden Salad, 1x ...</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 950.00</td>
+                                    <td class="px-8 py-5 text-slate-500 dark:text-slate-400 font-medium">12:15 PM</td>
+                                    <td class="px-8 py-5">
+                                        <span class="px-3 py-1 rounded-lg text-[10px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase tracking-wider">Out for Delivery</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+                                    <td class="px-8 py-5 font-bold text-slate-900 dark:text-white">#ORD-1238</td>
+                                    <td class="px-8 py-5 font-medium text-slate-600 dark:text-slate-300">Faisal Khan</td>
+                                    <td class="px-8 py-5">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-sm">restaurant</span> Dine-in
+                                        </span>
+                                    </td>
+                                    <td class="px-8 py-5 text-slate-400 text-sm">4x Taco Special, 2x ...</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 3,200.00</td>
+                                    <td class="px-8 py-5 text-slate-500 dark:text-slate-400 font-medium">11:50 AM</td>
+                                    <td class="px-8 py-5">
+                                        <span class="px-3 py-1 rounded-lg text-[10px] font-black bg-slate-100 dark:bg-slate-800 text-slate-400 uppercase tracking-wider">Completed</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer">
+                                    <td class="px-8 py-5 font-bold text-slate-900 dark:text-white">#ORD-1239</td>
+                                    <td class="px-8 py-5 font-medium text-slate-600 dark:text-slate-300">Maryam Abbas</td>
+                                    <td class="px-8 py-5">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-400">
+                                            <span class="material-symbols-outlined text-sm">shopping_basket</span> Takeaway
+                                        </span>
+                                    </td>
+                                    <td class="px-8 py-5 text-slate-400 text-sm">1x Sushi Platter</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 1,250.00</td>
+                                    <td class="px-8 py-5 text-slate-500 dark:text-slate-400 font-medium">11:45 AM</td>
+                                    <td class="px-8 py-5">
+                                        <span class="px-3 py-1 rounded-lg text-[10px] font-black bg-slate-50 dark:bg-slate-900 text-slate-300 uppercase tracking-wider italic strike-through">Cancelled</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="px-8 py-4 bg-slate-50/50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <p class="text-xs text-slate-500 font-medium">Showing 1 to 6 of 124 orders</p>
+                        <div class="flex items-center gap-1">
+                            <button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-all active:scale-95">Previous</button>
+                            <button class="size-8 rounded-lg bg-primary text-white text-[10px] font-bold active:scale-95 transition-all">1</button>
+                            <button class="size-8 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 active:scale-95 transition-all">2</button>
+                            <button class="size-8 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 active:scale-95 transition-all">3</button>
+                            <button class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-400 hover:bg-white dark:hover:bg-slate-800 transition-all active:scale-95">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                <p>© 2024 Gusto Admin Management System</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

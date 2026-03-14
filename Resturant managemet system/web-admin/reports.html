@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e11d48",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Gusto Admin - Reports & Analytics</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { background-color: rgba(225, 29, 72, 0.1); color: #e11d48; border-right: 4px solid #e11d48; }
+        .sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <div>
+                    <h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight italic">Gusto <span class="text-primary italic">Admin</span></h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs">SaaS Management</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="orders.html">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-medium">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="menu.html">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="text-sm font-medium">Menu Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="inventory.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-medium">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="reservations.html">
+                <span class="material-symbols-outlined">event_seat</span>
+                <span class="text-sm font-medium">Reservations</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="customers.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Customers</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="staff.html">
+                <span class="material-symbols-outlined">badge</span>
+                <span class="text-sm font-medium">Staff Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg active-nav" href="reports.html">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <span class="text-sm font-bold">Reports & Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-all" href="deals.html">
+                <span class="material-symbols-outlined">sell</span>
+                <span class="text-sm font-medium">Deals & Discounts</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="location.href='login.html'" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-sm font-bold">logout</span>
+                <span class="text-sm font-bold">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="h-20 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between px-4 md:px-8 sticky top-0 z-30 flex-shrink-0">
+            <div class="flex items-center gap-4 md:gap-8 flex-1">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all active:scale-90">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-slate-900 dark:text-white font-bold text-lg md:text-xl whitespace-nowrap overflow-hidden text-ellipsis">Reports</h2>
+                <div class="relative max-w-md w-full hidden sm:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                    <input type="text" placeholder="Search..." class="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+                </div>
+            </div>
+            <div class="flex items-center gap-2 md:gap-6 ml-4">
+                <button class="bg-primary text-white p-2.5 md:px-6 md:py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 active:scale-95">
+                    <span class="material-symbols-outlined text-sm font-bold">download</span> <span class="hidden md:inline">Export Report</span>
+                </button>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2 hidden md:block"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-black text-slate-900 dark:text-white leading-tight">Oneeb Arif</p>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Store Manager</p>
+                    </div>
+                    <div class="size-10 md:size-11 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm relative group cursor-pointer hover:scale-105 transition-all">
+                        <img src="assets/profiles/oneeb.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50/50 dark:bg-background-dark">
+            <div class="max-w-7xl mx-auto space-y-6 md:space-y-8">
+                <!-- Analytics KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="bg-primary/5 dark:bg-primary/10 p-5 rounded-3xl shadow-sm border border-primary/10 dark:border-primary/20 group hover:shadow-md transition-all">
+                        <p class="text-primary dark:text-primary-400 text-[10px] font-black uppercase tracking-widest mb-2">Total Sales</p>
+                        <div class="flex items-baseline justify-between">
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white">PKR 45,230</h3>
+                            <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-1.5 py-0.5 rounded-lg">+12%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 group hover:shadow-md transition-all">
+                        <p class="text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">Total Orders</p>
+                        <div class="flex items-baseline justify-between">
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white">1,240</h3>
+                            <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-1.5 py-0.5 rounded-lg">+5%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 group hover:shadow-md transition-all">
+                        <p class="text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">Avg Order Value</p>
+                        <div class="flex items-baseline justify-between">
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white">PKR 36.48</h3>
+                            <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-1.5 py-0.5 rounded-lg">+2%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 group hover:shadow-md transition-all">
+                        <p class="text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">Cancelled Orders</p>
+                        <div class="flex items-baseline justify-between">
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white">12</h3>
+                            <span class="text-[10px] font-black text-red-600 bg-red-50 dark:bg-red-900/20 px-1.5 py-0.5 rounded-lg">-8%</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 group hover:shadow-md transition-all">
+                        <p class="text-slate-400 dark:text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">New Customers</p>
+                        <div class="flex items-baseline justify-between">
+                            <h3 class="text-xl font-black text-slate-900 dark:text-white">320</h3>
+                            <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-1.5 py-0.5 rounded-lg">+15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphs Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-8">
+                            <h4 class="text-lg font-black text-slate-900 dark:text-white tracking-tight">Revenue Trend</h4>
+                            <div class="bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-100 dark:border-slate-700 text-[10px] font-black text-slate-500 uppercase flex items-center gap-1 cursor-pointer">
+                                This Month <span class="material-symbols-outlined text-sm">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="h-64 relative">
+                            <svg class="w-full h-full" viewBox="0 0 500 200" preserveAspectRatio="none">
+                                <defs>
+                                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e11d48" stop-opacity="0.2"/>
+                                        <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,150 C50,145 100,165 150,120 S250,160 300,100 S400,30 450,10 L500,80 V200 H0 Z" fill="url(#chartGradient)"/>
+                                <path d="M0,150 C50,145 100,165 150,120 S250,160 300,100 S400,30 450,10 L500,80" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+                                <circle cx="450" cy="10" r="6" fill="#e11d48" class="animate-pulse"/>
+                            </svg>
+                            <div class="absolute bottom-0 left-0 w-full flex justify-between px-2 text-[10px] font-black text-slate-400 uppercase tracking-widest pt-4">
+                                <span>Oct 1</span>
+                                <span>Oct 7</span>
+                                <span>Oct 14</span>
+                                <span>Oct 21</span>
+                                <span>Oct 28</span>
+                                <span>Oct 31</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-8">
+                            <h4 class="text-lg font-black text-slate-900 dark:text-white tracking-tight">Daily Sales Performance</h4>
+                            <div class="flex items-center gap-4 text-[10px] font-black text-slate-400 uppercase">
+                                <div class="flex items-center gap-1.5">
+                                    <div class="size-2 rounded-full bg-primary"></div> Sales
+                                </div>
+                            </div>
+                        </div>
+                        <div class="h-64 flex items-end justify-between gap-4 px-4">
+                            <!-- Bar Chart Placeholder -->
+                            <div class="flex-1 space-y-2 group">
+                                <div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-32 group-hover:bg-primary/20 transition-all relative">
+                                    <div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[40%]"></div>
+                                </div>
+                                <p class="text-[10px] font-black text-slate-400 text-center uppercase">Mon</p>
+                            </div>
+                            <div class="flex-1 space-y-2 group">
+                                <div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-32 group-hover:bg-primary/20 transition-all relative">
+                                    <div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[65%]"></div>
+                                </div>
+                                <p class="text-[10px] font-black text-slate-400 text-center uppercase">Tue</p>
+                            </div>
+                            <div class="flex-1 space-y-2 group">
+                                <div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-32 group-hover:bg-primary/20 transition-all relative border-x-4 border-transparent">
+                                    <div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[85%]"></div>
+                                </div>
+                                <p class="text-[10px] font-black text-slate-400 text-center uppercase">Wed</p>
+                            </div>
+                            <div class="flex-1 space-y-2 group">
+                                <div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-32 group-hover:bg-primary/20 transition-all relative">
+                                    <div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[45%]"></div>
+                                </div>
+                                <p class="text-[10px] font-black text-slate-400 text-center uppercase">Thu</p>
+                            </div>
+                            <div class="flex-1 space-y-2 group">
+                                <div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-32 group-hover:bg-primary/20 transition-all relative">
+                                    <div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[90%]"></div>
+                                </div>
+                                <p class="text-[10px] font-black text-slate-400 text-center uppercase">Fri</p>
+                            </div>
+                            <div class="flex-1 space-y-2 group">
+                                <div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-32 group-hover:bg-primary/20 transition-all relative">
+                                    <div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[100%] shadow-lg shadow-primary/20"></div>
+                                </div>
+                                <p class="text-[10px] font-black text-slate-400 text-center uppercase">Sat</p>
+                            </div>
+                            <div class="flex-1 space-y-2 group">
+                                <div class="w-full bg-primary/10 dark:bg-primary/5 rounded-t-lg h-32 group-hover:bg-primary/20 transition-all relative">
+                                    <div class="absolute bottom-0 w-full bg-primary rounded-t-lg h-[75%]"></div>
+                                </div>
+                                <p class="text-[10px] font-black text-slate-400 text-center uppercase">Sun</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Split Section (Top Selling & Customer Ratio) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center justify-between mb-8">
+                            <h4 class="text-lg font-black text-slate-900 dark:text-white tracking-tight">Top Selling Food Items</h4>
+                            <button class="text-xs font-black text-primary hover:underline uppercase tracking-wider">View All</button>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-center justify-between group">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-14 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform">
+                                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200&h=200&fit=crop" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <p class="font-black text-slate-900 dark:text-white">Classic Beef Burger</p>
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase">Main Course • 482 orders</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-black text-slate-900 dark:text-white">PKR 6,217.80</p>
+                                    <p class="text-[10px] font-black text-primary uppercase tracking-tighter">+8.2%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between group">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-14 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform">
+                                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200&h=200&fit=crop" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <p class="font-black text-slate-900 dark:text-white">Pepperoni Pizza</p>
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase">Italian • 395 orders</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-black text-slate-900 dark:text-white">PKR 5,135.00</p>
+                                    <p class="text-[10px] font-black text-primary uppercase tracking-tighter">+12.4%</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between group">
+                                <div class="flex items-center gap-4">
+                                    <div class="size-14 rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform">
+                                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=200&h=200&fit=crop" class="w-full h-full object-cover">
+                                    </div>
+                                    <div>
+                                        <p class="font-black text-slate-900 dark:text-white">Fresh Garden Salad</p>
+                                        <p class="text-[10px] font-bold text-slate-400 uppercase">Salads • 321 orders</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-black text-slate-900 dark:text-white">PKR 3,852.00</p>
+                                    <p class="text-[10px] font-black text-primary uppercase tracking-tighter">+3.1%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center">
+                        <h4 class="text-lg font-black text-slate-900 dark:text-white tracking-tight mb-8 self-start">New vs Returning</h4>
+                        <div class="relative size-48">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.5" fill="none" stroke="#f1f5f9" stroke-width="3" class="dark:stroke-slate-800"></circle>
+                                <circle cx="18" cy="18" r="15.5" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="75, 100" stroke-linecap="round"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                <span class="text-3xl font-black text-slate-900 dark:text-white">75%</span>
+                                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Returning</span>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex gap-8">
+                            <div class="flex flex-col items-center">
+                                <div class="flex items-center gap-1.5 text-[10px] font-black text-slate-400 uppercase mb-1">
+                                    <div class="size-2 rounded-full bg-primary"></div> Returning
+                                </div>
+                                <p class="text-lg font-black text-slate-900 dark:text-white">240</p>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="flex items-center gap-1.5 text-[10px] font-black text-slate-400 uppercase mb-1">
+                                    <div class="size-2 rounded-full bg-slate-200 dark:bg-slate-700"></div> New
+                                </div>
+                                <p class="text-lg font-black text-slate-900 dark:text-white">80</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Reports Table -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <header class="h-20 flex items-center justify-between px-4 md:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+            <div class="flex items-center gap-4 md:gap-8 flex-1">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all active:scale-90">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-slate-900 dark:text-white font-black text-xl md:text-2xl overflow-hidden text-ellipsis whitespace-nowrap">Reports Analytics</h2>
+            </div>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+                            <input class="bg-slate-50 dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-2 text-[11px] font-bold focus:ring-2 focus:ring-primary/20 transition-all outline-none w-64" placeholder="Search report..." type="text"/>
+                        </div>
+                    </header>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50/50 dark:bg-slate-800/50 text-slate-400 text-[11px] font-black uppercase tracking-widest border-b border-slate-100 dark:border-slate-800">
+                                    <th class="px-8 py-5">Date</th>
+                                    <th class="px-8 py-5">Total Orders</th>
+                                    <th class="px-8 py-5">Total Sales</th>
+                                    <th class="px-8 py-5">Delivery</th>
+                                    <th class="px-8 py-5">Takeaway</th>
+                                    <th class="px-8 py-5">Dine-in</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all">
+                                    <td class="px-8 py-5 font-bold text-slate-600 dark:text-slate-300">Oct 31, 2023</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">42</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 1,459.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 620.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 310.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 529.00</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all">
+                                    <td class="px-8 py-5 font-bold text-slate-600 dark:text-slate-300">Oct 30, 2023</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">38</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 1,280.50</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 580.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 250.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 450.50</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all">
+                                    <td class="px-8 py-5 font-bold text-slate-600 dark:text-slate-300">Oct 29, 2023</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">56</td>
+                                    <td class="px-8 py-5 font-black text-slate-900 dark:text-white">PKR 2,105.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 840.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 465.00</td>
+                                    <td class="px-8 py-5 font-bold text-slate-500">PKR 800.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="px-8 py-5 bg-slate-50/50 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Showing 3 of 31 days</p>
+                        <div class="flex items-center gap-2">
+                            <button class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-[10px] font-black text-slate-400 cursor-not-allowed uppercase">Previous</button>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-[10px] font-black shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all active:scale-95 uppercase">Next Page</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                <p>© 2024 Gusto Admin Management System</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

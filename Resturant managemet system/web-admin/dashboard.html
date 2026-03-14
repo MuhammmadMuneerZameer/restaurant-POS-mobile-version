@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e11d48",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Gusto Admin - Dashboard</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { background-color: rgba(225, 29, 72, 0.1); color: #e11d48; border-right: 4px solid #e11d48; }
+        /* Smooth transitions for mobile sidebar */
+        .sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <div>
+                    <h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight italic">Gusto <span class="text-primary italic">Admin</span></h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs">SaaS Management</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg active-nav" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-bold">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="orders.html">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-medium">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="menu.html">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="text-sm font-medium">Menu Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="inventory.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-medium">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reservations.html">
+                <span class="material-symbols-outlined">event_seat</span>
+                <span class="text-sm font-medium">Reservations</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="customers.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Customers</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="staff.html">
+                <span class="material-symbols-outlined">badge</span>
+                <span class="text-sm font-medium">Staff Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reports.html">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <span class="text-sm font-medium">Reports & Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="deals.html">
+                <span class="material-symbols-outlined">sell</span>
+                <span class="text-sm font-medium">Deals & Discounts</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="location.href='login.html'" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-sm font-bold">logout</span>
+                <span class="text-sm font-bold">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="h-20 flex items-center justify-between px-4 md:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+            <div class="flex items-center gap-4 md:gap-8 flex-1">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all active:scale-90">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-slate-900 dark:text-white font-bold text-lg md:text-xl whitespace-nowrap overflow-hidden text-ellipsis">Dashboard</h2>
+                <div class="relative max-w-md w-full hidden sm:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+                    <input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl pl-10 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none" placeholder="Search..." type="text"/>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 md:gap-6">
+                <button class="relative p-2 text-slate-400 hover:text-primary transition-all active:scale-90 hidden md:block">
+                    <span class="material-symbols-outlined text-red-500 fill-1">notifications</span>
+                    <span class="absolute top-1.5 right-1.5 size-2 bg-primary rounded-full border-2 border-white dark:border-slate-900"></span>
+                </button>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2 hidden md:block"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-black text-slate-900 dark:text-white leading-tight">Oneeb Arif</p>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Store Manager</p>
+                    </div>
+                    <div class="size-10 md:size-11 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm relative group cursor-pointer hover:scale-105 transition-all">
+                        <img src="assets/profiles/oneeb.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Dashboard Content -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 bg-background-light dark:bg-background-dark">
+            <!-- Top Widgets / KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6 mb-8">
+                <!-- Today's Orders -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between min-h-[140px]">
+                    <p class="text-[13px] font-bold text-slate-400">Today's Orders</p>
+                    <div class="flex items-end justify-between">
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">128</h3>
+                        <span class="text-[11px] font-black text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 rounded-lg">+12%</span>
+                    </div>
+                </div>
+                <!-- Revenue Today -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between min-h-[140px]">
+                    <p class="text-[13px] font-bold text-slate-400">Revenue Today</p>
+                    <div class="flex items-end justify-between">
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">$2,450</h3>
+                        <span class="text-[11px] font-black text-emerald-500 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 rounded-lg">+8.4%</span>
+                    </div>
+                </div>
+                <!-- Pending Orders -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between min-h-[140px]">
+                    <p class="text-[13px] font-bold text-slate-400">Pending Orders</p>
+                    <div class="flex items-end justify-between">
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">12</h3>
+                        <span class="text-[10px] font-black text-primary bg-primary/10 px-2.5 py-1 rounded-lg uppercase tracking-wider">Urgent</span>
+                    </div>
+                </div>
+                <!-- Completed Orders -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 flex flex-col justify-between min-h-[140px]">
+                    <p class="text-[13px] font-bold text-slate-400">Completed Orders</p>
+                    <div class="flex items-end justify-between">
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">116</h3>
+                        <span class="text-[10px] font-black text-primary bg-primary/10 px-2.5 py-1 rounded-lg uppercase tracking-wider">92%</span>
+                    </div>
+                </div>
+                <!-- Low Stock Alerts -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-primary/20 dark:border-primary/30 flex flex-col justify-between min-h-[140px]">
+                    <div class="flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-lg font-black">warning</span>
+                        <p class="text-[13px] font-bold">Low Stock Alerts</p>
+                    </div>
+                    <div class="flex items-end justify-between">
+                        <h3 class="text-4xl font-black text-primary">4</h3>
+                        <span class="text-[10px] font-black text-white bg-primary px-3 py-1.5 rounded-lg uppercase tracking-wider">Critical</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Main Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column: Charts & Table -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Sales Analytics Chart -->
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-center justify-between mb-10">
+                            <h4 class="font-black text-slate-900 dark:text-white text-lg">Sales Analytics</h4>
+                            <div class="bg-slate-50 dark:bg-slate-800 px-4 py-1.5 rounded-lg flex items-center gap-2 cursor-pointer border border-slate-100 dark:border-slate-700 active:scale-95 transition-all">
+                                <span class="text-xs font-black text-slate-600 dark:text-slate-300">Weekly</span>
+                                <span class="material-symbols-outlined text-sm">expand_more</span>
+                            </div>
+                        </div>
+                        <div class="h-72 w-full relative group">
+                            <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 300">
+                                <defs>
+                                    <lineargradient id="grad-chart" x1="0%" x2="0%" y1="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:rgba(225, 29, 72, 0.15); stop-opacity:1"></stop>
+                                        <stop offset="100%" style="stop-color:rgba(225, 29, 72, 0); stop-opacity:0"></stop>
+                                    </lineargradient>
+                                </defs>
+                                <path d="M0,260 C100,240 180,220 250,160 C320,100 400,120 480,100 C560,80 650,110 750,60 C850,10 950,40 1000,30 L1000,300 L0,300 Z" fill="url(#grad-chart)"></path>
+                                <path d="M0,260 C100,240 180,220 250,160 C320,100 400,120 480,100 C560,80 650,110 750,60 C850,10 950,40 1000,30" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round"></path>
+                            </svg>
+                            <div class="absolute bottom-0 left-0 w-full flex justify-between text-[11px] text-slate-400 font-bold px-4 uppercase tracking-widest pt-6 border-t border-slate-50 dark:border-slate-800">
+                                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders Table -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+                        <div class="p-8 border-b border-slate-50 dark:border-slate-800 flex items-center justify-between">
+                            <h4 class="font-black text-slate-900 dark:text-white text-lg">Recent Orders</h4>
+                            <button class="text-primary text-sm font-black hover:underline tracking-tight active:scale-95 transition-all" onclick="window.location.href='orders.html'">View All</button>
+                        </div>
+                        <div class="overflow-x-auto w-full">
+                            <table class="w-full text-left min-w-[600px]">
+                                <thead class="bg-slate-50/50 dark:bg-slate-800 text-slate-400 text-[11px] font-black uppercase tracking-widest">
+                                    <tr>
+                                        <th class="px-8 py-5">Order ID</th>
+                                        <th class="px-8 py-5">Customer</th>
+                                        <th class="px-8 py-5">Table</th>
+                                        <th class="px-8 py-5">Status</th>
+                                        <th class="px-8 py-5 text-right">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-50 dark:divide-slate-800 text-sm">
+                                    <!-- Row 1 -->
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <td class="px-8 py-6 font-bold text-slate-900 dark:text-white">#ORD-9402</td>
+                                        <td class="px-8 py-6 font-medium text-slate-600 dark:text-slate-300">James Wilson</td>
+                                        <td class="px-8 py-6 font-bold text-slate-400">T-12</td>
+                                        <td class="px-8 py-6">
+                                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] font-black bg-primary/10 text-primary uppercase tracking-wider">
+                                                <span class="size-1.5 rounded-full bg-primary animate-pulse"></span> Preparing
+                                            </span>
+                                        </td>
+                                        <td class="px-8 py-6 text-right font-black text-slate-900 dark:text-white">$42.50</td>
+                                    </tr>
+                                    <!-- Row 2 -->
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <td class="px-8 py-6 font-bold text-slate-900 dark:text-white">#ORD-9401</td>
+                                        <td class="px-8 py-6 font-medium text-slate-600 dark:text-slate-300">Sarah Connor</td>
+                                        <td class="px-8 py-6 font-bold text-slate-400">T-04</td>
+                                        <td class="px-8 py-6">
+                                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] font-black bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                                                <span class="size-1.5 rounded-full bg-slate-400"></span> Delivered
+                                            </span>
+                                        </td>
+                                        <td class="px-8 py-6 text-right font-black text-slate-900 dark:text-white">$89.20</td>
+                                    </tr>
+                                    <!-- Row 3 -->
+                                    <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors">
+                                        <td class="px-8 py-6 font-bold text-slate-900 dark:text-white">#ORD-9400</td>
+                                        <td class="px-8 py-6 font-medium text-slate-600 dark:text-slate-300">Michael Scott</td>
+                                        <td class="px-8 py-6 font-bold text-slate-400">T-08</td>
+                                        <td class="px-8 py-6">
+                                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-[11px] font-black bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase tracking-wider">
+                                                <span class="size-1.5 rounded-full bg-slate-400"></span> Pending
+                                            </span>
+                                        </td>
+                                        <td class="px-8 py-6 text-right font-black text-slate-900 dark:text-white">$124.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right Column: Bar Chart & Inventory Alerts -->
+                <div class="space-y-8">
+                    <!-- Top Selling Items -->
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <h4 class="font-black text-slate-900 dark:text-white text-lg mb-8">Top Selling Items</h4>
+                        <div class="space-y-8">
+                            <div>
+                                <div class="flex justify-between text-sm font-black mb-2">
+                                    <span class="text-slate-800 dark:text-slate-200">Truffle Burger</span>
+                                    <span class="text-slate-400">245 sold</span>
+                                </div>
+                                <div class="w-full bg-slate-50 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-primary h-full rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-black mb-2">
+                                    <span class="text-slate-800 dark:text-slate-200">Margherita Pizza</span>
+                                    <span class="text-slate-400">198 sold</span>
+                                </div>
+                                <div class="w-full bg-slate-50 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-primary h-full rounded-full" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-black mb-2">
+                                    <span class="text-slate-800 dark:text-slate-200">Caesar Salad</span>
+                                    <span class="text-slate-400">162 sold</span>
+                                </div>
+                                <div class="w-full bg-slate-50 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-primary h-full rounded-full" style="width: 55%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm font-black mb-2">
+                                    <span class="text-slate-800 dark:text-slate-200">Grilled Salmon</span>
+                                    <span class="text-slate-400">144 sold</span>
+                                </div>
+                                <div class="w-full bg-slate-50 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
+                                    <div class="bg-primary h-full rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Alerts Widget -->
+                    <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-3 mb-8">
+                            <span class="material-symbols-outlined text-red-500">shopping_cart_checkout</span>
+                            <h4 class="font-black text-red-500 text-lg uppercase tracking-tight">Inventory Alerts</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- Alert 1 -->
+                            <div class="bg-red-50 dark:bg-red-900/10 p-5 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-red-100/50 transition-all">
+                                <div>
+                                    <p class="font-black text-slate-900 dark:text-white">Wagyu Beef</p>
+                                    <p class="text-xs font-bold text-red-600 mt-0.5">Critical Stock: 2kg left</p>
+                                </div>
+                                <div class="size-10 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-400 shadow-sm group-hover:bg-red-500 group-hover:text-white transition-all">
+                                    <span class="material-symbols-outlined text-xl">shopping_cart</span>
+                                </div>
+                            </div>
+                            <!-- Alert 2 -->
+                            <div class="bg-orange-50 dark:bg-orange-900/10 p-5 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-orange-100/50 transition-all">
+                                <div>
+                                    <p class="font-black text-slate-900 dark:text-white">Craft Beer Kegs</p>
+                                    <p class="text-xs font-bold text-orange-600 mt-0.5">Low Stock: 5 kegs left</p>
+                                </div>
+                                <div class="size-10 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-400 shadow-sm group-hover:bg-orange-500 group-hover:text-white transition-all">
+                                    <span class="material-symbols-outlined text-xl">shopping_cart</span>
+                                </div>
+                            </div>
+                            <!-- Alert 3 -->
+                            <div class="bg-orange-50 dark:bg-orange-900/10 p-5 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-orange-100/50 transition-all">
+                                <div>
+                                    <p class="font-black text-slate-900 dark:text-white">Italian Pasta</p>
+                                    <p class="text-xs font-bold text-primary mt-0.5">Low Stock: 10kg left</p>
+                                </div>
+                                <div class="size-10 bg-white dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-400 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                                    <span class="material-symbols-outlined text-xl">shopping_cart</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                <p>© 2024 Gusto Admin Management System</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

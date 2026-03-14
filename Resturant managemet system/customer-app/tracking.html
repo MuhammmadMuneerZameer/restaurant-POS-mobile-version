@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: max(884px, 100dvh); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .progress-line { position: relative; }
+        .progress-line::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: -8px;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+        .progress-line-active::before {
+            background-color: #ec5b13;
+        }
+        .progress-line-last::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display flex flex-col items-center">
+<div class="w-full max-w-md bg-background-light dark:bg-background-dark min-h-screen relative shadow-2xl flex flex-col pb-24">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<button onclick="window.location.href='home.html'" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div>
+<h1 class="text-sm font-bold text-slate-500 dark:text-slate-400">#ORD-8821</h1>
+<p class="text-lg font-bold leading-tight">The Golden Grill</p>
+</div>
+</div>
+<button class="px-4 py-2 rounded-full bg-primary/10 text-primary font-bold text-sm">
+                Help
+            </button>
+</header>
+<!-- Live Status Card -->
+<div class="p-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="flex items-center justify-between mb-4">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Estimated Arrival</p>
+<h2 class="text-3xl font-bold text-primary">15-20 mins</h2>
+</div>
+<div class="h-14 w-14 bg-primary/10 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">delivery_dining</span>
+</div>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[65%]" style="transition: width 1s ease-in-out"></div>
+</div>
+<p class="mt-3 text-sm text-slate-600 dark:text-slate-400 flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-primary animate-pulse"></span>
+                    Chef is preparing your delicious meal
+                </p>
+</div>
+</div>
+<!-- Map Section -->
+<div class="px-4 mb-6">
+<div class="relative h-64 w-full rounded-xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800">
+<div class="absolute inset-0 bg-slate-200 dark:bg-slate-700 bg-cover bg-center" data-alt="Interactive city map showing delivery route" data-location="Springfield" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRnDjgQ2TISA8yjdoe0_sb9kmsfjZqZi7LBemmFb3riGnGv6SSgLLhMfExkfwTyx54FY3OwGCRYQltjUPxXvmJbFR1ugj16ekRXLbLym4oVVdcXL7G6Xih_JS22fM9XaBNIIy0A702WDJtmQT7ZKTrlMi1GwB6j49myuYhYtaNN_qAUyjBkoTu0YRm1TbeC0x7ieO0zBHkuQ_fv0Xxb2OwDgES4sIbYpwtWcPJH8lkW6wNlE8W4PvX_-RIJi0FNCCrUb62gJoU4P0')">
+</div>
+<!-- Mock Map UI Overlays -->
+<div class="absolute top-4 left-4 right-4 flex justify-between">
+<div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold shadow-sm border border-slate-200 dark:border-slate-700">
+                        Driver is 2.4 miles away
+                    </div>
+</div>
+<!-- Rider Pin Mock -->
+<div class="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2">
+<div class="relative">
+<div class="absolute inset-0 bg-primary/30 rounded-full animate-ping"></div>
+<div class="relative bg-primary text-white p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-sm">moped</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Tracker List -->
+<div class="px-6 mb-8">
+<h3 class="font-bold text-lg mb-4">Order Progress</h3>
+<div class="flex flex-col">
+<!-- Step 1 -->
+<div class="flex gap-4 progress-line progress-line-active pb-6">
+<div class="z-10 bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100">Order Placed</p>
+<p class="text-sm text-slate-500">12:30 PM</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-4 progress-line progress-line-active pb-6">
+<div class="z-10 bg-primary text-white rounded-full w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<div>
+<p class="font-bold text-slate-900 dark:text-slate-100">Order Confirmed</p>
+<p class="text-sm text-slate-500">12:35 PM</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-4 progress-line pb-6">
+<div class="z-10 bg-white dark:bg-slate-900 border-2 border-primary text-primary rounded-full w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm font-bold animate-spin">cyclone</span>
+</div>
+<div>
+<p class="font-bold text-primary">Preparing</p>
+<p class="text-sm text-slate-500 italic">Expected in 5-10 mins</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex gap-4 progress-line pb-6">
+<div class="z-10 bg-slate-200 dark:bg-slate-800 text-slate-400 rounded-full w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+</div>
+<div>
+<p class="font-bold text-slate-400">Out for Delivery</p>
+<p class="text-sm text-slate-400">Not started</p>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="flex gap-4 progress-line-last">
+<div class="z-10 bg-slate-200 dark:bg-slate-800 text-slate-400 rounded-full w-6 h-6 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">home_pin</span>
+</div>
+<div>
+<p class="font-bold text-slate-400">Delivered</p>
+<p class="text-sm text-slate-400">Not started</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Details Section -->
+<div class="px-4 mb-6">
+<div class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
+<h3 class="font-bold">Order Items</h3>
+<span class="text-xs font-semibold px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded uppercase">3 Items</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<span class="font-bold text-primary">2x</span>
+<div>
+<p class="font-medium text-slate-900 dark:text-slate-100">Classic Cheeseburger</p>
+<p class="text-xs text-slate-500">Medium well, extra cheese</p>
+<p class="text-xs text-orange-600 dark:text-orange-400 mt-1 italic font-medium">Special: No onions</p>
+</div>
+</div>
+<p class="font-bold">$24.00</p>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<span class="font-bold text-primary">1x</span>
+<div>
+<p class="font-medium text-slate-900 dark:text-slate-100">Large Fries</p>
+<p class="text-xs text-slate-500">With sea salt</p>
+</div>
+</div>
+<p class="font-bold">$5.50</p>
+</div>
+</div>
+<div class="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/50 space-y-3">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-slate-400">location_on</span>
+<div>
+<p class="text-xs text-slate-500 font-semibold uppercase">Delivery Address</p>
+<p class="text-sm text-slate-800 dark:text-slate-200">123 Maple Ave, Springfield</p>
+</div>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-slate-400">credit_card</span>
+<div>
+<p class="text-xs text-slate-500 font-semibold uppercase">Payment Method</p>
+<p class="text-sm text-slate-800 dark:text-slate-200">Visa ending in 4242</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Push style alert overlay (simulated) -->
+<div class="px-4 absolute bottom-24 left-0 right-0 z-40 pointer-events-none">
+<div class="bg-slate-900/95 dark:bg-slate-100/95 text-white dark:text-slate-900 p-4 rounded-xl shadow-2xl flex items-center gap-4 border border-white/10">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-symbols-outlined text-white">notifications_active</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold opacity-70 uppercase tracking-tighter">Notification</p>
+<p class="text-sm font-medium">Driver just picked up your order!</p>
+</div>
+<button class="material-symbols-outlined opacity-50 text-sm">close</button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-50 max-w-md mx-auto">
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background-light dark:bg-background-dark/95 border-t border-slate-200 dark:border-white/10 backdrop-blur-xl px-4 pb-6 pt-3 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="home.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="menu.html">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Browse</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="deals.html">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-[10px] font-medium">Deals</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="tracking.html">
+<span class="material-symbols-outlined fill-1">receipt_long</span>
+<span class="text-[10px] font-bold">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</div>
+</body></html>

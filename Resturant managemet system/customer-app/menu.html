@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee5b2b",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221510",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .fill-1 { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col items-center">
+<div class="w-full max-w-md bg-background-light dark:bg-background-dark min-h-screen relative shadow-2xl flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-4 pb-2">
+<div class="flex items-center gap-3 mb-4">
+<button onclick="window.location.href='home.html'" class="flex items-center justify-center size-10 rounded-full bg-slate-200 dark:bg-primary/20 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex-1">
+<h1 class="text-lg font-bold leading-tight">Gourmet Garden</h1>
+<p class="text-xs text-slate-500 dark:text-primary/70">Delivery in 20-30 min</p>
+</div>
+<button onclick="window.location.href='cart.html'" class="relative flex items-center justify-center size-10 rounded-full bg-slate-200 dark:bg-primary/20 text-primary">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-white border-2 border-background-light dark:border-background-dark">2</span>
+</button>
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-200 dark:bg-primary/20 text-primary">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative flex items-center gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500">search</span>
+<input class="w-full bg-slate-200 dark:bg-white/5 border-none rounded-xl py-3 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Search in menu..." type="text"/>
+</div>
+<button class="flex items-center justify-center size-11 rounded-xl bg-primary text-white">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</header>
+<!-- Categories -->
+<div class="flex gap-3 px-4 py-4 overflow-x-auto hide-scrollbar">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-primary px-5 text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg">lunch_dining</span>
+<p class="text-sm font-bold">Burgers</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-slate-200 dark:bg-white/5 px-5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-lg">local_pizza</span>
+<p class="text-sm font-medium">Pizza</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-slate-200 dark:bg-white/5 px-5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-lg">local_bar</span>
+<p class="text-sm font-medium">Drinks</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-slate-200 dark:bg-white/5 px-5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-lg">icecream</span>
+<p class="text-sm font-medium">Desserts</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-slate-200 dark:bg-white/5 px-5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-lg">restaurant_menu</span>
+<p class="text-sm font-medium">Sides</p>
+</div>
+</div>
+<!-- Food List Section -->
+<main class="flex-1 px-4 pb-32">
+<h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+            Popular Items 
+            <span class="material-symbols-outlined text-primary">local_fire_department</span>
+</h2>
+<div class="grid grid-cols-1 gap-4">
+<!-- Food Card 1 -->
+<div onclick="window.location.href='item-detail.html'" class="flex bg-slate-100 dark:bg-white/5 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 p-3 gap-4 cursor-pointer">
+<div class="relative w-28 h-28 shrink-0 rounded-xl overflow-hidden">
+<img alt="Double Wagyu Beef Burger" class="w-full h-full object-cover" data-alt="Juicy double wagyu beef burger with melting cheese" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaw937eg62bnQHAHdb2I8ibWCoPxk3X7Dthn2is_XHRsIVw3w4ClmTXWU9xsE3S5pFicQZLqEgEffPeCA-9YOL_TvqdJ40c8Vs7-T8NQyYgbFp86-flq7ZbEFMGDCJnE9zkVtLytrIfnqz7bfEvt7CRrbnOBK2m8cpsd6svBHQgHI8RadiOL5kQl65KWzBFAu0EiIUIDeCOCYhTvVNl1h44GIjHFa2AMEywYBTRni91wqE1_4f_MdTX5Q6L4DSTl40Ecm6SbBR7xU"/>
+</div>
+<div class="flex flex-col justify-between flex-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-base leading-snug">Double Wagyu Beef Burger</h3>
+<div class="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-[14px] fill-1">star</span>
+<span class="text-xs font-bold text-primary">4.9</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Caramelized onions, truffle mayo, brioche bun, double patty.</p>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary font-extrabold text-lg">$18.50</span>
+<button onclick="event.stopPropagation()" class="bg-primary hover:bg-primary/90 text-white rounded-lg size-9 flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Food Card 2 -->
+<div onclick="window.location.href='item-detail.html'" class="flex bg-slate-100 dark:bg-white/5 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 p-3 gap-4 cursor-pointer">
+<div class="relative w-28 h-28 shrink-0 rounded-xl overflow-hidden">
+<img alt="Truffle Fries" class="w-full h-full object-cover" data-alt="Crispy golden truffle fries with parmesan cheese" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjmkaFKaKZXqGG2mH9oYgsPVdW8f07fFZePqUfZFc5DHInviFHOcASZuqBzZc6Wj_hPGSLdPLz6IEUoENlctxgQ6ZywpnR1-DbfkYKsj-6AjY3C38BNFYUv12qiHTgwHoCqBPsXW0deIPsTdC-UC4gTbIZog3LMyZojR__2PQdXxEzwVUbZFcCo2Gt-FJKMcc-CN3Mf0HJwdqAZdSQwLUAGjelWPDvSep2lNLmZAOfdfTxWqSX2BkraJhNe2-eyvilT1zY-owjuAA"/>
+</div>
+<div class="flex flex-col justify-between flex-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-base leading-snug">Truffle Parmesan Fries</h3>
+<div class="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-[14px] fill-1">star</span>
+<span class="text-xs font-bold text-primary">4.7</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Hand-cut potatoes, black truffle oil, freshly grated parmesan.</p>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary font-extrabold text-lg">$9.00</span>
+<button onclick="event.stopPropagation()" class="bg-primary hover:bg-primary/90 text-white rounded-lg size-9 flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Food Card 3 -->
+<div onclick="window.location.href='item-detail.html'" class="flex bg-slate-100 dark:bg-white/5 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 p-3 gap-4 cursor-pointer">
+<div class="relative w-28 h-28 shrink-0 rounded-xl overflow-hidden">
+<img alt="Margherita Pizza" class="w-full h-full object-cover" data-alt="Traditional margherita pizza with fresh basil and mozzarella" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDufGCiAigeAbdszUm73mB3rEP4uM7zf7RjFX0aRxsRLZ4fZlmicqvQyKvUU-inDAgP-DjpZ4VnMbzTj-jcjxGSvoIo3WPYKIwN4kvS29qGNpCaj6kdeG3wpPHp2TVF1RoWR3bbYzy1UyFxOMB00m5RpqPjUmdu_OxuAgdhWg_XOa0Ws3ya_48xuhfuloONcjDEweeL6htFrx4skhfsIdfjw8FdTeAn5IzKT_zDAHYr3-6XjrMBT3TUcgztLOUZOUFBKdfj8-BCRQ0"/>
+</div>
+<div class="flex flex-col justify-between flex-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-base leading-snug">Classic Margherita</h3>
+<div class="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-[14px] fill-1">star</span>
+<span class="text-xs font-bold text-primary">4.8</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Wood-fired sourdough, San Marzano tomato, fresh buffalo mozzarella.</p>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary font-extrabold text-lg">$14.20</span>
+<button onclick="event.stopPropagation()" class="bg-primary hover:bg-primary/90 text-white rounded-lg size-9 flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Food Card 4 -->
+<div onclick="window.location.href='item-detail.html'" class="flex bg-slate-100 dark:bg-white/5 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 p-3 gap-4 cursor-pointer">
+<div class="relative w-28 h-28 shrink-0 rounded-xl overflow-hidden">
+<img alt="Avocado Toast" class="w-full h-full object-cover" data-alt="Artisanal avocado toast with poached egg and seeds" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxqqCzpzsrh82HGN4jziuB09-Q0qems6l2dJA5Rdje7ZtdWoEm3nH6oEVfXPVRBB2Tmw8QUeQBsx432l6Aph5yctCuPUMORRBocDYBMECVGIqZHi_NDCBgn1sq0p5QWjMBl9wByNq0BJ1AE2bg3OnAPtW-PVqqnfnevQ50z0qaqUvOS1CySuTaqlSGTYAkwBnel7nyELpoJz7QkiXSa2OEjB_ipTkNKNOUYMWHs0xr-NiLBwcOUX6ynSODqLJM9lO_ZyGk62TIvhk"/>
+</div>
+<div class="flex flex-col justify-between flex-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-base leading-snug">Avocado Bliss Toast</h3>
+<div class="flex items-center gap-1 bg-primary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-[14px] fill-1">star</span>
+<span class="text-xs font-bold text-primary">4.6</span>
+</div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">Poached eggs, chili flakes, honey drizzle on sourdough toast.</p>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-primary font-extrabold text-lg">$12.50</span>
+<button onclick="event.stopPropagation()" class="bg-primary hover:bg-primary/90 text-white rounded-lg size-9 flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- View Cart Sticky Button -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-40">
+<button onclick="window.location.href='cart.html'" class="w-full bg-primary py-4 rounded-2xl shadow-xl shadow-primary/30 flex items-center justify-between px-6 text-white font-bold transition-transform active:scale-95">
+<div class="flex items-center gap-3">
+<div class="bg-white/20 px-2 py-1 rounded-lg text-sm">2 items</div>
+<span>View Cart</span>
+</div>
+<span class="text-lg">$27.50</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background-light dark:bg-background-dark/95 border-t border-slate-200 dark:border-white/10 backdrop-blur-xl px-4 pb-6 pt-3 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="home.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="menu.html">
+<span class="material-symbols-outlined fill-1">explore</span>
+<span class="text-[10px] font-bold">Browse</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="deals.html">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-[10px] font-medium">Deals</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="tracking.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

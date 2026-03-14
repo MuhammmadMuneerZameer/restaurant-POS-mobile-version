@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee5b2b",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221510",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .fill-1 { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col items-center">
+<div class="w-full max-w-md bg-background-light dark:bg-background-dark min-h-screen relative shadow-2xl pb-24">
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 border-b border-primary/10">
+<div class="flex items-center justify-between gap-4">
+<button onclick="history.back()" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200/50 dark:bg-white/10 transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex-1 text-center">
+<h2 class="text-lg font-bold leading-tight">Delivery</h2>
+<p class="text-[10px] text-primary font-medium uppercase tracking-wider">Fast & Reliable</p>
+</div>
+<button onclick="window.location.href='cart.html'" class="relative flex h-10 w-10 items-center justify-center rounded-full bg-slate-200/50 dark:bg-white/10 transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="absolute top-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-white border-2 border-background-light dark:border-background-dark">2</span>
+</button>
+</div>
+</header>
+<main class="p-4 flex flex-col gap-6">
+<!-- Map Selection -->
+<section class="bg-white dark:bg-slate-900 rounded-xl overflow-hidden shadow-sm border border-primary/5">
+<div class="h-48 bg-slate-200 dark:bg-slate-800 relative flex items-center justify-center">
+<img alt="Map placeholder" class="absolute inset-0 w-full h-full object-cover opacity-50 contrast-125 dark:invert dark:opacity-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUfGe9upI4SCHd7XDj77h_et8ZuNnoQR2YB7FeRMNWQano3eVR6ZmoMlLIadalY5pHO-_alO1ghVUjr-sEFCgHRg1a71zP3nGc2m95WzeO50C2SQUBKtEo1ckJpr9RyGxGNQNBO5ADPhl0YEzv9XQSf4AGgchzenvChVt3sBs2QET7bCsbXEJrlFurum6uJH7U5lzujo7EMYdm1rC_HzJkG9j__zFQ_-RoT5sbvkF90XVlckF5ETAviXh4TlHUu2-Lb5RMbVjQaps"/>
+<div class="relative z-10 flex flex-col items-center">
+<div class="bg-primary text-white p-3 rounded-full shadow-lg animate-bounce">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div class="mt-2 bg-white dark:bg-slate-900 px-3 py-1.5 rounded-lg shadow-md text-xs font-bold border border-primary/10">Deliver here</div>
+</div>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 text-primary p-2 rounded-lg">
+<span class="material-symbols-outlined">home</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-widest">Saved Home</p>
+<p class="text-sm font-medium">123 West Street, Brooklyn, NY</p>
+</div>
+<button class="text-xs font-bold text-primary">Change</button>
+</div>
+</div>
+</section>
+<!-- Delivery Time Selection -->
+<section class="flex flex-col gap-4">
+<h3 class="font-bold text-lg px-1">Estimated Delivery</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-primary text-white p-4 rounded-xl shadow-lg shadow-primary/20 flex flex-col items-center gap-1 border-2 border-primary">
+<span class="material-symbols-outlined">bolt</span>
+<span class="text-sm font-bold">Priority</span>
+<span class="text-[10px] opacity-80">15-25 min</span>
+</button>
+<button class="bg-white dark:bg-slate-900 p-4 rounded-xl flex flex-col items-center gap-1 border-2 border-transparent hover:border-primary/20 transition-all">
+<span class="material-symbols-outlined text-slate-400">schedule</span>
+<span class="text-sm font-bold">Standard</span>
+<span class="text-[10px] text-slate-400">35-45 min</span>
+</button>
+</div>
+</section>
+<!-- Popular Items -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between px-1">
+<h3 class="font-bold text-lg">Quick Add</h3>
+<a class="text-primary text-xs font-bold" href="menu.html">Full Menu</a>
+</div>
+<div class="bg-white dark:bg-slate-900 p-3 rounded-xl shadow-sm border border-primary/5 flex items-center gap-4">
+<img alt="Pizza" class="size-16 rounded-lg object-cover" data-alt="A small circular cheesy pepperoni pizza" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw_N3r7lYmu2rSkPu0NaKOggFGRORlOa3a7i7hTObYBlDaJSo9vycYXXm8iESWSi8OcM5fnR1r58RqNMW2kQX9xr6gFMZW48M8NuDpQPjHtwJgrE6UwkElvJn_9ZLmn9lUe2DUEaZ6ZYUsTUYowANlQmkYfteiIHWueiw-ueQtkTF0R4xgKJAJr59C1xvnTMJsHE8UE59JOvVaO-I2LEl1qnbpdJJQOMwV9XAyhMXf_k5cfesNw0f9his4P3Mbaern4dDvo_BH02c"/>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Triple Cheese Pizza</h4>
+<p class="text-xs text-primary font-bold">$18.00</p>
+</div>
+<button class="bg-primary text-white size-8 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Nav Footer -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background-light dark:bg-background-dark/95 border-t border-slate-200 dark:border-white/10 backdrop-blur-xl px-4 pb-6 pt-3 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="home.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="menu.html">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Browse</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="deals.html">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-[10px] font-medium">Deals</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="tracking.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

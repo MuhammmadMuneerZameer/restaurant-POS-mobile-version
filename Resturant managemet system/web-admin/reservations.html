@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e11d48",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Gusto Admin - Reservations</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { background-color: rgba(225, 29, 72, 0.1); color: #e11d48; border-right: 4px solid #e11d48; }
+        .sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <div>
+                    <h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight italic">Gusto <span class="text-primary italic">Admin</span></h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs">SaaS Management</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="orders.html">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-medium">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="menu.html">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="text-sm font-medium">Menu Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="inventory.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-medium">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg active-nav" href="reservations.html">
+                <span class="material-symbols-outlined">event_seat</span>
+                <span class="text-sm font-bold">Reservations</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="customers.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Customers</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="staff.html">
+                <span class="material-symbols-outlined">badge</span>
+                <span class="text-sm font-medium">Staff Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reports.html">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <span class="text-sm font-medium">Reports & Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="deals.html">
+                <span class="material-symbols-outlined">sell</span>
+                <span class="text-sm font-medium">Deals & Discounts</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="location.href='login.html'" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-sm font-bold">logout</span>
+                <span class="text-sm font-bold">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="h-20 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between px-4 md:px-8 sticky top-0 z-30">
+            <div class="flex items-center gap-4 md:gap-8 flex-1 max-w-2xl">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all active:scale-90">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-slate-900 dark:text-white font-bold text-lg md:text-xl whitespace-nowrap overflow-hidden text-ellipsis">Reservations</h2>
+                <div class="relative flex-1 hidden sm:block">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+                    <input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-xl pl-12 pr-4 py-3 text-sm font-bold focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Search reservations..." type="text"/>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 md:gap-6 ml-4">
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2 hidden md:block"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-black text-slate-900 dark:text-white leading-tight">Oneeb Arif</p>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Store Manager</p>
+                    </div>
+                    <div class="size-10 md:size-11 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm relative group cursor-pointer hover:scale-105 transition-all">
+                        <img src="assets/profiles/oneeb.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50/50 dark:bg-background-dark">
+            <div class="max-w-[1600px] mx-auto space-y-6 md:space-y-8">
+                <!-- Urgency KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Today's Reservations</p>
+                            <h3 class="text-3xl font-black text-slate-900 dark:text-white">42</h3>
+                            <p class="text-[10px] font-black text-primary flex items-center gap-1 mt-1">
+                                <span class="material-symbols-outlined text-[12px] font-black">trending_up</span> +12% from yesterday
+                            </p>
+                        </div>
+                        <div class="size-14 bg-primary/10 rounded-3xl flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined text-2xl font-black">calendar_today</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Pending Approvals</p>
+                            <h3 class="text-3xl font-black text-primary tracking-tighter">08</h3>
+                            <p class="text-[10px] font-black text-slate-400 italic mt-1">Action required</p>
+                        </div>
+                        <div class="size-14 bg-slate-100 dark:bg-slate-800 rounded-3xl flex items-center justify-center text-slate-500">
+                            <span class="material-symbols-outlined text-2xl font-black">schedule</span>
+                        </div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Arriving Soon</p>
+                            <h3 class="text-3xl font-black text-primary">05</h3>
+                            <p class="text-[10px] font-black text-slate-400 italic mt-1">Next 60 minutes</p>
+                        </div>
+                        <div class="size-14 bg-primary/10 rounded-3xl flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined text-2xl">double_arrow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Split -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left: Reservations Overview -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Reservations Overview</h4>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button class="px-4 py-2 text-[10px] font-black text-slate-500 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl flex items-center gap-2 hover:bg-slate-100 transition-all uppercase shadow-sm active:scale-95">
+                                    <span class="material-symbols-outlined text-sm font-black">add</span> New
+                                </button>
+                                <button class="px-4 py-2 text-[10px] font-black text-white bg-primary rounded-xl flex items-center gap-2 hover:bg-primary/90 transition-all uppercase shadow-lg shadow-primary/20 active:scale-95">
+                                    <span class="material-symbols-outlined text-sm font-black">event</span> <span>Calendar</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800 overflow-hidden">
+                            <div class="overflow-x-auto w-full">
+                                <table class="w-full text-left min-w-[900px]">
+                                    <thead class="bg-slate-50/50 dark:bg-slate-800/50 text-slate-400 text-[11px] font-black uppercase tracking-widest border-b border-slate-50 dark:border-slate-800">
+                                        <tr>
+                                            <th class="px-8 py-6">ID</th>
+                                            <th class="px-8 py-6">Customer</th>
+                                            <th class="px-8 py-6">Date & Time</th>
+                                            <th class="px-8 py-6 text-center">Guests</th>
+                                            <th class="px-8 py-6">Table</th>
+                                            <th class="px-8 py-6">Status</th>
+                                            <th class="px-8 py-6 text-center tracking-widest">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
+                                        <!-- Reservation Row -->
+                                        <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/30 transition-all group cursor-pointer border-l-4 border-transparent hover:border-primary">
+                                            <td class="px-8 py-6 text-[11px] font-black text-slate-400">#RES-901</td>
+                                            <td class="px-8 py-6">
+                                                <div class="flex items-center gap-4">
+                                                    <div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 font-black text-xs">JD</div>
+                                                    <div>
+                                                        <p class="font-black text-slate-900 dark:text-white text-sm">Jane Doe</p>
+                                                        <p class="text-[10px] font-bold text-slate-400">+1 (555) 001-2233</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">Oct 24, 2023</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase">19:30 (Dinner)</p>
+                                            </td>
+                                            <td class="px-8 py-6 text-center font-black text-slate-900 dark:text-white">4</td>
+                                            <td class="px-8 py-6">
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">T-12</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase">(Main)</p>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black rounded-full uppercase">Pending</span>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <div class="flex items-center justify-center gap-3">
+                                                    <button class="size-8 bg-primary/10 text-primary rounded-lg flex items-center justify-center active:scale-95 transition-all shadow-sm">
+                                                        <span class="material-symbols-outlined text-sm font-black">check</span>
+                                                    </button>
+                                                    <button class="size-8 bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-lg flex items-center justify-center active:scale-95 transition-all shadow-sm">
+                                                        <span class="material-symbols-outlined text-sm font-black">close</span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/30 transition-all group cursor-pointer border-l-4 border-transparent hover:border-slate-300 bg-slate-50/10 dark:bg-slate-800/5">
+                                            <td class="px-8 py-6 text-[11px] font-black text-slate-400">#RES-882</td>
+                                            <td class="px-8 py-6">
+                                                <div class="flex items-center gap-4">
+                                                    <div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 font-black text-xs">MS</div>
+                                                    <div>
+                                                        <p class="font-black text-slate-900 dark:text-white text-sm">Marcus Smith</p>
+                                                        <p class="text-[10px] font-bold text-slate-400">+1 (555) 002-4411</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">Oct 24, 2023</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase">20:00 (Dinner)</p>
+                                            </td>
+                                            <td class="px-8 py-6 text-center font-black text-slate-900 dark:text-white">2</td>
+                                            <td class="px-8 py-6">
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">T-04</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase">(Patio)</p>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-black rounded-full uppercase">Confirmed</span>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <div class="flex items-center justify-center gap-3">
+                                                    <button class="p-2 text-slate-400 hover:text-primary transition-all active:scale-95">
+                                                        <span class="material-symbols-outlined text-sm font-black">edit</span>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/30 transition-all group cursor-pointer border-l-4 border-transparent hover:border-slate-300">
+                                            <td class="px-8 py-6 text-[11px] font-black text-slate-400">#RES-845</td>
+                                            <td class="px-8 py-6">
+                                                <div class="flex items-center gap-4">
+                                                    <div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 font-black text-xs">AL</div>
+                                                    <div>
+                                                        <p class="font-black text-slate-900 dark:text-white text-sm">Alice Lund</p>
+                                                        <p class="text-[10px] font-bold text-slate-400">+1 (555) 003-8822</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">Oct 24, 2023</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase">18:15 (Dinner)</p>
+                                            </td>
+                                            <td class="px-8 py-6 text-center font-black text-slate-900 dark:text-white">6</td>
+                                            <td class="px-8 py-6">
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">L-01</p>
+                                                <p class="text-[10px] font-bold text-slate-400 uppercase">(Main)</p>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <span class="px-3 py-1 bg-primary text-white text-[10px] font-black rounded-full uppercase">Completed</span>
+                                            </td>
+                                            <td class="px-8 py-6">
+                                                <div class="flex items-center justify-center gap-3">
+                                                    <span class="text-[10px] font-black text-slate-300 uppercase italic">Closed</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="px-8 py-6 bg-slate-50/30 dark:bg-slate-800/30 border-t border-slate-50 dark:border-slate-800 flex items-center justify-between">
+                                <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Showing 1 to 10 of 42 reservations</p>
+                                <div class="flex items-center gap-2">
+                                    <button class="size-10 flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-400">
+                                        <span class="material-symbols-outlined text-sm">chevron_left</span>
+                                    </button>
+                                    <button class="size-10 flex items-center justify-center bg-emerald-600 text-white rounded-xl text-xs font-black shadow-lg shadow-emerald-500/20">1</button>
+                                    <button class="size-10 flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-black text-slate-500">2</button>
+                                    <button class="size-10 flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-black text-slate-500">3</button>
+                                    <button class="size-10 flex items-center justify-center bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-500">
+                                        <span class="material-symbols-outlined text-sm">chevron_right</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Sidebar Widgets -->
+                    <div class="lg:col-span-4 space-y-8">
+                        <!-- Availability Widget -->
+                        <div class="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-800">
+                            <div class="flex items-center justify-between mb-8">
+                                <h4 class="text-lg font-black text-slate-900 dark:text-white tracking-tight">Availability</h4>
+                                <div class="flex items-center gap-4">
+                                    <button class="text-slate-400 hover:text-primary transition-all"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+                                    <span class="text-[10px] font-black text-slate-900 dark:text-white uppercase tracking-widest">October 2023</span>
+                                    <button class="text-slate-400 hover:text-primary transition-all"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-2 mb-8">
+                                <span class="text-center text-[10px] font-black text-slate-400 uppercase">Su</span>
+                                <span class="text-center text-[10px] font-black text-slate-400 uppercase">Mo</span>
+                                <span class="text-center text-[10px] font-black text-slate-400 uppercase">Tu</span>
+                                <span class="text-center text-[10px] font-black text-slate-400 uppercase">We</span>
+                                <span class="text-center text-[10px] font-black text-slate-400 uppercase">Th</span>
+                                <span class="text-center text-[10px] font-black text-slate-400 uppercase">Fr</span>
+                                <span class="text-center text-[10px] font-black text-slate-400 uppercase">Sa</span>
+
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-300">26</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-300">27</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-300">28</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-300">29</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-300">30</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600">1</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600">2</span>
+                                
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600 relative">
+                                    24
+                                    <span class="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 bg-emerald-500 rounded-full"></span>
+                                </span>
+                                <span class="text-center py-2 text-[11px] font-black text-white bg-emerald-600 rounded-xl relative shadow-lg shadow-emerald-500/20">
+                                    25
+                                    <span class="absolute bottom-1 left-1/2 -translate-x-1/2 size-1 bg-white/50 rounded-full"></span>
+                                </span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600">26</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600">27</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600">28</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600">29</span>
+                                <span class="text-center py-2 text-[11px] font-bold text-slate-600">30</span>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-3xl flex items-center justify-between group border border-transparent hover:border-emerald-500/20 transition-all">
+                                    <div class="flex items-center gap-3">
+                                        <div class="size-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                                        <div>
+                                            <p class="text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-tight">Lunch (11:30 - 14:30)</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[11px] font-black text-emerald-600 italic uppercase">12/20 Booked</p>
+                                    </div>
+                                </div>
+                                <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-3xl flex items-center justify-between group border border-transparent hover:border-blue-500/20 transition-all">
+                                    <div class="flex items-center gap-3">
+                                        <div class="size-2 bg-blue-600 rounded-full"></div>
+                                        <div>
+                                            <p class="text-[11px] font-black text-slate-900 dark:text-white uppercase tracking-tight">Dinner (18:00 - 22:30)</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[11px] font-black text-blue-600 italic uppercase">18/20 Booked</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Preview Panel -->
+                        <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-800 overflow-hidden ring-4 ring-slate-50 dark:ring-slate-900/50">
+                            <div class="bg-emerald-600 p-8 text-white relative">
+                                <div class="flex justify-between items-start mb-6">
+                                    <span class="text-[10px] font-black uppercase tracking-[0.2em] opacity-70">Active Preview</span>
+                                    <span class="text-[10px] font-black uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded-lg border border-white/30">#RES-901</span>
+                                </div>
+                                <h5 class="text-2xl font-black tracking-tight mb-1">Jane Doe</h5>
+                                <p class="text-sm font-black text-emerald-50 italic opacity-80 uppercase tracking-widest">Party of 4 • Table 12</p>
+                            </div>
+                            <div class="p-8 space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="size-10 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                                        <span class="material-symbols-outlined">mail</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Email</p>
+                                        <p class="text-sm font-black text-slate-900 dark:text-white">jane.doe@example.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-4 border-t border-slate-100 dark:border-slate-800 pt-6">
+                                    <div class="size-10 rounded-xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                                        <span class="material-symbols-outlined text-sm">chat_bubble</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Special Requests</p>
+                                        <p class="text-xs font-bold text-slate-600 dark:text-slate-400 leading-relaxed italic">
+                                            "Anniversary dinner. Would prefer a window seat if possible. One person has a gluten allergy."
+                                        </p>
+                                    </div>
+                                </div>
+                                <button class="w-full bg-[#1e293b] text-white py-4 rounded-3xl text-[11px] font-black uppercase tracking-[0.2em] hover:bg-slate-900 transition-all shadow-xl shadow-slate-900/10">
+                                    View Full Profile
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                <p>© 2024 Gusto Admin Management System</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

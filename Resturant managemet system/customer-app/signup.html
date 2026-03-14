@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee5b2b",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221510",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-4">
+<div class="relative flex h-auto w-full max-w-[480px] flex-col bg-white dark:bg-slate-900 overflow-hidden rounded-xl shadow-xl">
+<!-- Header Section -->
+<div class="flex items-center bg-white dark:bg-slate-900 p-4 pb-2 justify-between">
+<div onclick="window.location.href='login.html'" class="text-slate-900 dark:text-slate-100 flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-12">Create Your Account</h2>
+</div>
+<!-- Featured Illustration -->
+<div class="@container">
+<div class="px-4 py-3">
+<div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden rounded-xl min-h-52 bg-primary/10" data-alt="Delicious gourmet food plate with fresh ingredients" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDrvm63SwQtKxA5JP_rOHwtWHg-juzJK7GSrorJdKAb_8p0t6Px8XSOEB-RRLbX2b4U_iRt6sKXbShgLqN6ktGFudlGpkqokEOaafRvHUuM1fikTotdWYezHF-T7WnCpGzWkwl1DujFtEZE6MiQ-lpPSNJU3eeSfYxDwTMrbWEh38-UUHYadZ3-csy1TYVGVgdtYzm5Ao67EdhvsSQnfD8OE9p-F5JxWWVTvXDWSBk-tI03oa07GDZXZrOLIBgWF4Gz84kkQmRf8BQ");'>
+</div>
+</div>
+</div>
+<!-- Form Section -->
+<div class="flex flex-col gap-1 px-4 py-2">
+<!-- Full Name -->
+<div class="flex flex-wrap items-end gap-4 py-2">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-medium leading-normal pb-1">Full Name</p>
+<input class="form-input flex w-full min-w-0 flex-1 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-12 placeholder:text-slate-400 p-[15px] text-base font-normal" placeholder="John Doe" type="text" value=""/>
+</label>
+</div>
+<!-- Email/Phone -->
+<div class="flex flex-wrap items-end gap-4 py-2">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-medium leading-normal pb-1">Email or Phone Number</p>
+<input class="form-input flex w-full min-w-0 flex-1 rounded-lg text-slate-900 dark:text-slate-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 h-12 placeholder:text-slate-400 p-[15px] text-base font-normal" placeholder="name@example.com" type="text" value=""/>
+</label>
+</div>
+<!-- Password -->
+<div class="flex flex-wrap items-end gap-4 py-2">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-medium leading-normal pb-1">Password</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-white dark:bg-slate-800 h-12 text-slate-900 dark:text-slate-100 focus:ring-0 placeholder:text-slate-400 p-[15px] pr-2 text-base font-normal" placeholder="Create a password" type="password" value=""/>
+<div class="text-slate-400 bg-white dark:bg-slate-800 flex items-center justify-center pr-[15px] cursor-pointer">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+</div>
+</label>
+</div>
+<!-- Confirm Password -->
+<div class="flex flex-wrap items-end gap-4 py-2">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-slate-900 dark:text-slate-100 text-sm font-medium leading-normal pb-1">Confirm Password</p>
+<div class="flex w-full flex-1 items-stretch rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-white dark:bg-slate-800 h-12 text-slate-900 dark:text-slate-100 focus:ring-0 placeholder:text-slate-400 p-[15px] pr-2 text-base font-normal" placeholder="Repeat password" type="password" value=""/>
+<div class="text-slate-400 bg-white dark:bg-slate-800 flex items-center justify-center pr-[15px] cursor-pointer">
+<span class="material-symbols-outlined">visibility</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Terms and Conditions -->
+<div class="px-4 py-3">
+<p class="text-xs text-slate-500 dark:text-slate-400 text-center">
+                By signing up, you agree to our 
+                <a class="text-primary font-semibold hover:underline" href="#">Terms of Service</a> 
+                and 
+                <a class="text-primary font-semibold hover:underline" href="#">Privacy Policy</a>.
+            </p>
+</div>
+<!-- Primary Action -->
+<div class="px-4 pb-4">
+<button onclick="window.location.href='verifyaccount.html'" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl transition-colors duration-200 shadow-lg shadow-primary/20">
+                Sign Up
+            </button>
+</div>
+<!-- Toggle to Login -->
+<div class="px-4 pb-8 text-center">
+<p class="text-sm text-slate-600 dark:text-slate-400">
+                Already have an account? 
+                <a class="text-primary font-bold hover:underline ml-1" href="login.html">Log In</a>
+</p>
+</div>
+<!-- Bottom Decorative Bar -->
+<div class="h-1.5 w-full bg-primary/10 dark:bg-primary/5"></div>
+</div>
+</body></html>

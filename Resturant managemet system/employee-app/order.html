@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        (function() {
+            const theme = localStorage.getItem('theme') || 'light';
+            if (theme === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            } else {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            }
+        })();
+    </script>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec3713",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221310",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; min-height: 100dvh; }
+        .fill-1 { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <div class="max-w-md mx-auto bg-white dark:bg-background-dark min-h-screen flex flex-col pb-24">
+        <!-- Header -->
+        <header class="flex items-center justify-between p-6 sticky top-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+            <h1 class="text-2xl font-black tracking-tight">Active Orders</h1>
+            <div class="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest">5 Processing</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 px-6 py-4 space-y-6">
+            <!-- Order Filter Chips -->
+            <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                <button class="bg-primary text-white px-6 py-3 rounded-2xl text-xs font-black whitespace-nowrap shadow-lg shadow-primary/20">All Orders</button>
+                <button class="bg-slate-100 dark:bg-slate-800 text-slate-500 px-6 py-3 rounded-2xl text-xs font-black whitespace-nowrap">preparing</button>
+                <button class="bg-slate-100 dark:bg-slate-800 text-slate-500 px-6 py-3 rounded-2xl text-xs font-black whitespace-nowrap">Ready</button>
+            </div>
+
+            <!-- List -->
+            <div class="space-y-6">
+                <!-- Order 1 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Order #1234 • 12:45 PM</p>
+                            <h3 class="font-extrabold text-xl mt-1">Table 05 - Dine-in</h3>
+                        </div>
+                        <span class="bg-orange-100/50 dark:bg-orange-500/10 text-orange-600 text-[10px] font-black px-3 py-1 rounded-lg uppercase">PREPARING</span>
+                    </div>
+                    <div class="space-y-3 mb-8">
+                        <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300">2x Double Beef Burger</span>
+                            <span class="text-primary font-black">$24.00</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-700">
+                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300">1x French Fries (L)</span>
+                            <span class="text-primary font-black">$4.50</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-primary text-white font-black py-4 rounded-2xl shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-95 transition-all">Mark as Ready</button>
+                </div>
+
+                <!-- Order 2 -->
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Order #1235 • 01:10 PM</p>
+                            <h3 class="font-extrabold text-xl mt-1">Delivery Rider #42</h3>
+                        </div>
+                        <span class="bg-green-100/50 dark:bg-green-500/10 text-green-600 text-[10px] font-black px-3 py-1 rounded-lg uppercase tracking-tighter">READY</span>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 mb-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-slate-600 dark:text-slate-300">1x Pepperoni Pizza (M)</span>
+                            <span class="text-primary font-black">$18.99</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black py-4 rounded-2xl shadow-xl hover:scale-[1.02] active:scale-95 transition-all">Dispatch Order</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Navigation -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 dark:bg-background-dark/95 border-t border-slate-100 dark:border-slate-800 backdrop-blur-xl px-4 pb-6 pt-3 flex justify-between items-center z-50">
+            <a href="dashboard.html" class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-all">
+                <span class="material-symbols-outlined">home</span>
+                <span class="text-[10px] font-bold uppercase tracking-tighter">Home</span>
+            </a>
+            <a href="order.html" class="flex flex-col items-center gap-1 text-primary transition-all">
+                <span class="material-symbols-outlined fill-1">receipt_long</span>
+                <span class="text-[10px] font-black uppercase tracking-tighter">Orders</span>
+            </a>
+            <a href="inventory.html" class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-all">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-[10px] font-bold uppercase tracking-tighter">Inventory</span>
+            </a>
+            <a href="profile.html" class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500 transition-all">
+                <span class="material-symbols-outlined">person</span>
+                <span class="text-[10px] font-bold uppercase tracking-tighter">Account</span>
+            </a>
+        </nav>
+    </div>
+</body>
+</html>

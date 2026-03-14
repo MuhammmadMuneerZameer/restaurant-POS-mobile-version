@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee5b2b",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221510",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .fill-1 { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col items-center">
+<div class="w-full max-w-md bg-background-light dark:bg-background-dark min-h-screen relative shadow-2xl">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-3">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="flex-col">
+<h1 class="text-xl font-bold leading-none">FoodieDash</h1>
+<p class="text-[10px] text-primary font-bold uppercase tracking-widest mt-0.5">Premium Service</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button onclick="toggleOrderModeSheet()" class="bg-primary hover:bg-primary/90 text-white rounded-lg p-2.5 shadow-lg shadow-primary/20 flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-xl">delivery_dining</span>
+<span class="text-xs font-bold uppercase tracking-wider">ORDER</span>
+</button>
+<button onclick="window.location.href='cart.html'" class="relative p-2 rounded-full bg-slate-200 dark:bg-primary/10 text-slate-700 dark:text-slate-100">
+<span class="material-symbols-outlined">shopping_basket</span>
+<span class="absolute top-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-white border-2 border-background-light dark:border-background-dark">2</span>
+</button>
+<button class="relative p-2 rounded-full bg-slate-200 dark:bg-primary/10 text-slate-700 dark:text-slate-100">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-primary"></span>
+</button>
+<div class="size-10 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User Avatar" data-alt="Close up portrait of a smiling young man profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXK3n5M4yQrSIJczd3TQoUBvj56ecoUwE830Mhh-aWBMqYz1nYDOKjYQv4O6PsZ2wnXbWLBirf42UPtvrxvqwcyDzmYlkmmBr-ZXBkn2KKj-nXFHxV0Y10jDJXGAs1MFKnljvZIuRGZJbBvE3wF_OX5uR9U_XGO2k88uAAxgl-m_ppabyAC5T0KuNYGD8NZRmp5vArTSn2KNLluvLT3QuZfTXH6hrrBzP8HjiQs2sJi1L-FZ0DONsEtqgoOQd-XgEQYy_t9GnuxjE"/>
+</div>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 pb-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full bg-slate-100 dark:bg-primary/5 border-none rounded-xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-primary text-sm transition-all placeholder:text-slate-400" placeholder="Search for dishes or restaurants" type="text"/>
+</div>
+</div>
+</header>
+<main class="pb-16 text-slate-900 dark:text-slate-100">
+<!-- Deals & Promotions Banner -->
+<section class="px-4 py-4">
+<div class="relative h-40 w-full rounded-3xl overflow-hidden bg-slate-900 shadow-lg shadow-primary/20">
+<img alt="Promo Banner" class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="Gourmet food dishes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUfGe9upI4SCHd7XDj77h_et8ZuNnoQR2YB7FeRMNWQano3eVR6ZmoMlLIadalY5pHO-_alO1ghVUjr-sEFCgHRg1a71zP3nGc2m95WzeO50C2SQUBKtEo1ckJpr9RyGxGNQNBO5ADPhl0YEzv9XQSf4AGgchzenvChVt3sBs2QET7bCsbXEJrlFurum6uJH7U5lzujo7EMYdm1rC_HzJkG9j__zFQ_-RoT5sbvkF90XVlckF5ETAviXh4TlHUu2-Lb5RMbVjQaps"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10 p-6 flex flex-col justify-center">
+<span class="text-primary text-xs font-bold uppercase tracking-widest mb-1">Exclusive Offer</span>
+<h2 class="text-white text-2xl font-black mb-3 leading-tight">50% OFF<br/><span class="text-primary">First 3 Orders</span></h2>
+<button class="bg-primary text-white p-4 rounded-xl py-2 px-5 text-sm font-bold w-fit shadow-lg shadow-primary/30">Claim Now</button>
+</div>
+</div>
+</section>
+<!-- Categories Carousel -->
+<section class="py-4">
+<div class="flex items-center justify-between px-4 mb-4">
+<h3 class="font-bold text-lg">Categories</h3>
+<a class="text-primary text-sm font-semibold" href="menu.html">View All</a>
+</div>
+<div class="flex overflow-x-auto gap-5 px-4 no-scrollbar">
+<div class="flex flex-col items-center gap-2 min-w-[64px]">
+<div class="size-16 rounded-full bg-slate-100 dark:bg-primary/10 flex items-center justify-center p-3">
+<img alt="Pizza" class="rounded-full object-cover size-full" data-alt="A small circular cheesy pepperoni pizza" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw_N3r7lYmu2rSkPu0NaKOggFGRORlOa3a7i7hTObYBlDaJSo9vycYXXm8iESWSi8OcM5fnR1r58RqNMW2kQX9xr6gFMZW48M8NuDpQPjHtwJgrE6UwkElvJn_9ZLmn9lUe2DUEaZ6ZYUsTUYowANlQmkYfteiIHWueiw-ueQtkTF0R4xgKJAJr59C1xvnTMJsHE8UE59JOvVaO-I2LEl1qnbpdJJQOMwV9XAyhMXf_k5cfesNw0f9his4P3Mbaern4dDvo_BH02c"/>
+</div>
+<span class="text-xs font-medium">Pizza</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[64px]">
+<div class="size-16 rounded-full bg-slate-100 dark:bg-primary/10 flex items-center justify-center p-3 border-2 border-primary">
+<img alt="Burgers" class="rounded-full object-cover size-full" data-alt="A juicy gourmet burger with melting cheese and lettuce" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClbD2L_nCB5X0Spm_zkxwGfJj-i2vJaOirudoY1JnjUNHLXI3OcbyzTjAOPMYsj2WgbtJhTMKdULp7q6Uk6l6eHAuG_y7X46dxhbUEVmRb-EUag4rcbyu-Y3f6JilGTZSAz6OLVEK7SaqVkwWUNYInPS0SCReY-gk6zboKOCvJpLqFGax0EtRixEleQ1IBJ4Fnm3oEIJWTMjX-gS64WzH8bCj1Yj7P2_qu3zXmuEwsSETM5pL680qsRRTxP3_cxioR2Hu0lA0uMdo"/>
+</div>
+<span class="text-xs font-bold text-primary">Burgers</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[64px]">
+<div class="size-16 rounded-full bg-slate-100 dark:bg-primary/10 flex items-center justify-center p-3">
+<img alt="Drinks" class="rounded-full object-cover size-full" data-alt="A refreshing cold drink with ice and lemon slice" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv0n4rcJ70eES4rUSVc4f-fcK1fUx8eTJQZOo3bW9IPe0JRtR7wrg57amf_f0GmX0D7nIHNanjwkVd738fHfRzl70ns-vb5FrvnjfjxigdAiEDzzcGXJNbR-xPARHuHJ7AY24Fc5AVUk427APOEzUV4AzFn9SwH71EOjDddQ_dcBbVK1ed_d6zKKWFajnvHaoUA6Gdo7eSf8aMaloWOtBdhsXEGjiOirR37hefUrrZaJV5PnJwhkJ_5O4K5n7GfQJ8q-6VNBBShvM"/>
+</div>
+<span class="text-xs font-medium">Drinks</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[64px]">
+<div class="size-16 rounded-full bg-slate-100 dark:bg-primary/10 flex items-center justify-center p-3">
+<img alt="Desserts" class="rounded-full object-cover size-full" data-alt="A delicious chocolate doughnut with colorful sprinkles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPqCjCiJEtoHRZiQRYNN81D9ac7wPjoXNcoJ9P6ewOO5i84WuXsRJ3lEqkEuZkOJo9RtzMCPHbxVVzubqNlnn5zFD4yvhEJ026PmQz3rYRcG503s6E8rLx2QYMER_Js6K2HVkGdoe-HhQ1B8KNlVOrnr9MRKevFnm48pG0VnftPp1w9lDc1APvCzgMJ_oOTe1lmWyfvXX7hs8M-HvQz63T4JYH5AQw8zS8iDrpLxCD4Ug4xvU0TMtQ0a3-2tASsFpdpk1F4h4SLv0"/>
+</div>
+<span class="text-xs font-medium">Desserts</span>
+</div>
+<div class="flex flex-col items-center gap-2 min-w-[64px]">
+<div class="size-16 rounded-full bg-slate-100 dark:bg-primary/10 flex items-center justify-center p-3">
+<img alt="Healthy" class="rounded-full object-cover size-full" data-alt="A fresh green salad with various vegetables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRUAv50-fVwP0dCrvCFgv0YfoFTMFNVsvuUrws5T6PHx_NQBWT9KtD6NdnEiAoEyHaa--QdsAOoAWgJy-qaRIwXq3aaQRTHS-0Tdv6B_kM0e3mXTQLrVohZee5hfYj87gxIwWSeRHc9q9s8oukMXNtN-sHIw_dq2vLa8cRZEnfqfC8citwB_6kRfMWoPRMuv_gf9eeLFwf7jgWd_K9jaOSABnWxSFiwbcxXReIh9MD_UGWgP5ypr-u801mANdZq-g-Qccbb8kG6pY"/>
+</div>
+<span class="text-xs font-medium">Healthy</span>
+</div>
+</div>
+</section>
+<!-- Featured Restaurants -->
+<section class="py-4">
+<div class="flex items-center justify-between px-4 mb-4">
+<h3 class="font-bold text-lg">Featured Restaurants</h3>
+<a class="text-primary text-sm font-semibold" href="menu.html">View All</a>
+</div>
+<div class="flex overflow-x-auto gap-4 px-4 no-scrollbar">
+<!-- Restaurant Card 1 -->
+<div class="min-w-[280px] bg-slate-100 dark:bg-primary/5 rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-44">
+<img alt="The Burger Joint" class="w-full h-full object-cover" data-alt="Modern interior of a high-end gourmet burger restaurant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhKD9R-icu09ol_P3mlFsE6cdOskhzznq6ZJqUjc3ofbjo_zgclYJg21amsJNe-qNMl6045khYJ16TmQAyGx3J2_U7mqLKOpsC1x6js7MoFHnxqX1M5J6TcxtXzRuZZ497dJaNlqw4kCROFMRnnjio9CKydaVYrt6Zpnnl0rh8z3og2GovMfioQ__UPZpCqwP1bcgcsE0qRnV9XaIq0oRQXUemtuF5JOCNc9aoxgLMEogiF2vX4MA0PGvZNICbh8lZJ5gtyH_Q2go"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-yellow-500 text-sm fill-1">star</span>
+<span class="text-xs font-bold text-slate-900">4.8</span>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-base mb-1">The Burger Joint</h4>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 20-30 min</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 1.2 km</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 2 -->
+<div class="min-w-[280px] bg-slate-100 dark:bg-primary/5 rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-44">
+<img alt="Pasta Palace" class="w-full h-full object-cover" data-alt="Close up of a plate of delicious italian pasta carbonara" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBSA0dGi5LVSnbiRmX_Ug8LwDjDJZdiEUc-4iiFUbMJrEDxgNJPl2FB2dqFqnQo7h3GsCrbwxR_EPNLe33xkHqvtJaifwQ1oTKwtQNuuSC0dto79vRnh0qTz5_ddzJF65RTWErP1qOXZY6m9Lev2Mbpxtb01Y5HsWgpYulNQ9aixgc2D4TlM1mcCXpXT9f27nGuKL-Di-LUwLSHLUA7zz2HuNkHGmJuse0s_gDJcQ-zpZo_61T8F5giMZpCXyz6R5BpCRIMhHU8aM"/>
+<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-yellow-500 text-sm fill-1">star</span>
+<span class="text-xs font-bold text-slate-900">4.5</span>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-base mb-1">Pasta Palace</h4>
+<div class="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 25-35 min</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">near_me</span> 2.4 km</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Items Section -->
+<section class="py-4 px-4">
+<h3 class="font-bold text-lg mb-4">Popular Items</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- Item 1 -->
+<div onclick="window.location.href='item-detail.html'" class="bg-slate-100 dark:bg-primary/5 rounded-xl overflow-hidden p-3 flex flex-col gap-2 cursor-pointer">
+<div class="relative aspect-square rounded-lg overflow-hidden mb-1">
+<img alt="Chicken Wings" class="w-full h-full object-cover" data-alt="Crispy spicy fried chicken wings on a plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaODXBuPAATT3yUP-OouIe_AIN92jKlRwjdJk2Ew75IdcoYvbUpO9TYA6PHGma3TiQMi-3XkI6Cpx-2iivVhObuF3US6o9MRr-aOb5yfGDsdhf57mB1XSRdE7Y6oCr7QsXMDwhfDWKUmzbolkuRiTCbM9cFxuqu1-jK9WsNrDcaZ2MT17yfsy454b9V3p1o_MYSaBqsJnQocMYgVOwfMrFVxc6SoPOERjFUOYpHRiZ-1o669V-VNHHMBS79QHQG7LUPv4npmRAFII"/>
+<button onclick="event.stopPropagation()" class="absolute bottom-2 right-2 bg-primary text-white size-8 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-yellow-500 text-[10px] fill-1">star</span>
+<span class="text-[10px] font-bold">4.7</span>
+</div>
+<h5 class="text-sm font-bold leading-tight line-clamp-1">Hot Honey Wings</h5>
+<p class="text-primary font-bold text-sm mt-1">$12.50</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div onclick="window.location.href='item-detail.html'" class="bg-slate-100 dark:bg-primary/5 rounded-xl overflow-hidden p-3 flex flex-col gap-2 cursor-pointer">
+<div class="relative aspect-square rounded-lg overflow-hidden mb-1">
+<img alt="Tacos" class="w-full h-full object-cover" data-alt="Traditional mexican tacos with meat and cilantro" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnjefesQhKDBu_9CNH2IUxy8QJQM3d3Yfe0-f-LKDR8aacWV4rXxKSMaDnD2r5GOLKBVmYwBlJ_D6BodGOsGjsOOLCEFI3rDyL_RXS6aWD6M0-pb1skqAdr5M1a2n3guCAlFhHZNkxiwgCNdPHUXn1PLnRa70vu8xqCWdf6KjSXggjtg8Hho3yrZGqS1swCRsEiE0vJ-SjQ5sqQikVjTB77rRpYbN_XBgze9YHN-ib7tW3FTinC-qKzaHUy_BhGVPrYZQ0MEP2acs"/>
+<button onclick="event.stopPropagation()" class="absolute bottom-2 right-2 bg-primary text-white size-8 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-yellow-500 text-[10px] fill-1">star</span>
+<span class="text-[10px] font-bold">4.9</span>
+</div>
+<h5 class="text-sm font-bold leading-tight line-clamp-1">Taco Trio Special</h5>
+<p class="text-primary font-bold text-sm mt-1">$10.99</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div onclick="window.location.href='item-detail.html'" class="bg-slate-100 dark:bg-primary/5 rounded-xl overflow-hidden p-3 flex flex-col gap-2 cursor-pointer">
+<div class="relative aspect-square rounded-lg overflow-hidden mb-1">
+<img alt="Smoothie Bowl" class="w-full h-full object-cover" data-alt="Vibrant purple acai smoothie bowl with fruit toppings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKLTp3x_m484lbGtNmeIuF-0V-zj2l9D7uJ3-KsGhcibfdC-QPIQhJ43BVLM2oPKZhTF93voT6ErjHijkS1TSTbKeptq3SLBl4iD-7zD7yqZrMi-hjCwGwJbI1MexJTgZi87NFmu9BObe99d7ox__GlSe8ogrnUjS6H3vZ3CLAWxEnc7l0zSg8pjxklib9Ceh8sxZMyVvUsVC6_ZsanjDy0ZLMpbd3s5pGeLiZlxwPtZ61qkwtXReiT5XntYAPqzFVz6-d3OkfHMk"/>
+<button onclick="event.stopPropagation()" class="absolute bottom-2 right-2 bg-primary text-white size-8 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-yellow-500 text-[10px] fill-1">star</span>
+<span class="text-[10px] font-bold">4.6</span>
+</div>
+<h5 class="text-sm font-bold leading-tight line-clamp-1">Berry Acai Bowl</h5>
+<p class="text-primary font-bold text-sm mt-1">$9.50</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div onclick="window.location.href='item-detail.html'" class="bg-slate-100 dark:bg-primary/5 rounded-xl overflow-hidden p-3 flex flex-col gap-2 cursor-pointer">
+<div class="relative aspect-square rounded-lg overflow-hidden mb-1">
+<img alt="Milkshake" class="w-full h-full object-cover" data-alt="Thick creamy vanilla milkshake with a cherry on top" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHQMyV3lq9nowaxfGcerfXhX-56AjdBCqNWPQF1cAMgmkL2-_lKsP_9rz8yT8WpXnHsLHsqQ0aJlSpNW3-avOqeysU2Fh6BZyWL5eq0uq1h3b7M5zunr3ENlxzkA0u83Wa_NEANBukgyVu9s1BZgdDs6X-B2h3csBGwXqFL1UIz-fT07l4NacBmL2_QLI0JmV-bwVf9g7q5yLVGUK8t3N5rsiHRU9QJQSruK-3LOs_BXNc9WlDj0-sutYwKdLvr90F-HDsmbaY3V4"/>
+<button onclick="event.stopPropagation()" class="absolute bottom-2 right-2 bg-primary text-white size-8 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1 mb-1">
+<span class="material-symbols-outlined text-yellow-500 text-[10px] fill-1">star</span>
+<span class="text-[10px] font-bold">4.8</span>
+</div>
+<h5 class="text-sm font-bold leading-tight line-clamp-1">Classic Milkshake</h5>
+<p class="text-primary font-bold text-sm mt-1">$6.25</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation & Sticky Cart -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-50">
+<!-- Floating Cart Button -->
+<!-- Tab Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background-light dark:bg-background-dark/95 border-t border-slate-200 dark:border-white/10 backdrop-blur-xl px-4 pb-6 pt-3 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="home.html">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="menu.html">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Browse</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="deals.html">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-[10px] font-medium">Deals</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="tracking.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="profile.html">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fill-1 {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</div>
+<!-- Order Mode Bottom Sheet -->
+<div id="orderModeSheet" class="fixed inset-0 z-[60] hidden">
+<div onclick="toggleOrderModeSheet()" class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl p-6 shadow-2xl transform translate-y-full transition-transform duration-300 ease-out" id="sheetContent">
+<div class="w-12 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full mx-auto mb-8"></div>
+<h3 class="text-xl font-extrabold mb-6 text-center">How would you like to order?</h3>
+<div class="flex flex-col gap-4">
+<button onclick="window.location.href='delivery.html'" class="flex items-center gap-4 p-4 rounded-2xl bg-primary/5 hover:bg-primary/10 transition-all group">
+<div class="bg-primary/10 text-primary p-3 rounded-xl group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined !text-3xl">delivery_dining</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-bold text-lg">Delivery</p>
+<p class="text-xs text-slate-500">Doorstep delivery in 20-30 min</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-all">chevron_right</span>
+</button>
+<button onclick="window.location.href='takeaway.html'" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all group">
+<div class="bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 p-3 rounded-xl group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined !text-3xl">takeout_dining</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-bold text-lg">Takeaway</p>
+<p class="text-xs text-slate-500">Pickup from store at your convenience</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-all">chevron_right</span>
+</button>
+<button onclick="window.location.href='reservation.html'" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all group">
+<div class="bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 p-3 rounded-xl group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined !text-3xl">event_seat</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-bold text-lg">Booking</p>
+<p class="text-xs text-slate-500">Book a table in advance</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-all">chevron_right</span>
+</button>
+</div>
+<button onclick="toggleOrderModeSheet()" class="w-full mt-6 py-4 text-slate-500 font-bold text-sm text-center">Cancel</button>
+</div>
+</div>
+<script>
+    function toggleOrderModeSheet() {
+        const sheet = document.getElementById('orderModeSheet');
+        const content = document.getElementById('sheetContent');
+        if (sheet.classList.contains('hidden')) {
+            sheet.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('translate-y-full');
+            }, 10);
+        } else {
+            content.classList.add('translate-y-full');
+            setTimeout(() => {
+                sheet.classList.add('hidden');
+            }, 300);
+        }
+    }
+</script>
+</body></html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec3713",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221310",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark pb-32">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 border-b border-primary/10">
+<div class="flex items-center justify-between gap-4">
+<button onclick="history.back()" class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-200/50 dark:bg-white/10 transition-colors hover:bg-primary/20">
+<span class="material-symbols-outlined text-slate-900 dark:text-white">arrow_back</span>
+</button>
+<div class="flex-1 text-center">
+<h2 class="text-lg font-bold leading-tight">Cart (3 Items)</h2>
+<p class="text-xs font-medium text-primary">Gourmet Garden</p>
+</div>
+<div class="w-10 h-10 flex items-center justify-center">
+<!-- Placeholder for symmetry -->
+</div>
+</div>
+</header>
+<main class="flex flex-col gap-6 p-4">
+<!-- Mode selection moved to header switcher -->
+<!-- Address Card -->
+<section class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-primary/5">
+<div class="flex items-start gap-3">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Delivery Address</p>
+<p class="text-sm font-medium mt-1">123 Main St, New York, NY 10001</p>
+</div>
+<button class="text-primary text-sm font-bold">Edit</button>
+</div>
+</section>
+<!-- Cart Items List -->
+<section class="flex flex-col gap-3">
+<h3 class="text-base font-bold px-1">Your Selection</h3>
+<!-- Item 1: Margherita Pizza -->
+<div class="bg-white dark:bg-slate-900 p-3 rounded-xl shadow-sm flex flex-col gap-3 border border-primary/5">
+<div class="flex gap-4">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Fresh Margherita pizza with basil leaves" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhxSbkeHlIEN4zk4KMMX-VBIaqASCyvDOX1n9SCMbyZxypxObgftKk5oo12YfzgzVTxhuC74cCepjeXOclIm_1TIW0pSS1u5_OEYs3NM7Q3VVQosuI193PujuRUTS_QgbLYh8jSM7kicCZ-olp2bBoxicwIVlxONgD1x9yrCwJnki9Ea8U6RCS5zIIO0OIo9cKpJ0LVDJOOl3UFaD50tYZRPM4DQUmA08vdq67RO7XHDN-B4E7mINzrrMx4HsgmVX_5PQwOFY7PEQ');"></div>
+<div class="flex flex-1 flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-slate-900 dark:text-slate-100">Margherita Pizza</h4>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<p class="text-xs text-slate-500 italic mt-0.5">Extra cheese</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-primary font-bold">$14.99</span>
+<div class="flex items-center gap-3 bg-background-light dark:bg-slate-800 px-2 py-1 rounded-full">
+<button class="size-6 flex items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm text-xs font-bold">-</button>
+<span class="text-xs font-bold w-4 text-center">1</span>
+<button class="size-6 flex items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm text-xs font-bold">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Garden Salad -->
+<div class="bg-white dark:bg-slate-900 p-3 rounded-xl shadow-sm flex flex-col gap-3 border border-primary/5">
+<div class="flex gap-4">
+<div class="size-20 rounded-lg bg-cover bg-center shrink-0" data-alt="Healthy colorful garden salad bowl" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5RBJg9_wM9vZ2ylKg85Vxg2fNhGvcwsVnRqvLFdBqIR-Myy9Q3p4wZcVHBV9K8XPS7cHo4hK0-z0Ro43YXaiXPOK_Ecwi9WL0kBWsMyEE2KFUSytHXMTaCpIEiKLbDkomhTQ8mJ-jxQdGUxEr6ZHVYnAb3eFy1b5lxJbd2vSdX3kvD7XX2AQ-rf3V1HAt1xOZtYiK8H_YZmhGsO-UvFqYaCGZyNFEnpH2gkwvBkUT06yL5SzyeCQevl-qvLbkP4gkzzw5YupVn7M');"></div>
+<div class="flex flex-1 flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-bold text-slate-900 dark:text-slate-100">Garden Salad</h4>
+<button class="text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<p class="text-xs text-slate-500 italic mt-0.5">Classic dressing</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-primary font-bold">$18.00</span>
+<div class="flex items-center gap-3 bg-background-light dark:bg-slate-800 px-2 py-1 rounded-full">
+<button class="size-6 flex items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm text-xs font-bold">-</button>
+<span class="text-xs font-bold w-4 text-center">2</span>
+<button class="size-6 flex items-center justify-center rounded-full bg-white dark:bg-slate-700 shadow-sm text-xs font-bold">+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Promo Code -->
+<section class="bg-white dark:bg-slate-900 p-3 rounded-xl shadow-sm flex items-center gap-2 border border-primary/5">
+<span class="material-symbols-outlined text-primary/60 ml-1">sell</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm py-1 placeholder:text-slate-400" placeholder="Promo code" type="text"/>
+<button class="bg-primary/10 text-primary text-xs font-bold px-4 py-2 rounded-lg">Apply</button>
+</section>
+<!-- Payment Method -->
+<section class="flex flex-col gap-3">
+<h3 class="text-base font-bold px-1">Payment Method</h3>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border-2 border-primary cursor-pointer shadow-sm">
+<div class="bg-blue-600 size-10 rounded flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Credit Card</p>
+<p class="text-xs text-slate-500">**** 1234</p>
+</div>
+<div class="size-5 rounded-full bg-primary flex items-center justify-center">
+<div class="size-2 rounded-full bg-white"></div>
+</div>
+</label>
+<label class="flex items-center gap-3 bg-white dark:bg-slate-900 p-4 rounded-xl border border-primary/5 cursor-pointer opacity-70">
+<div class="bg-black size-10 rounded flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined">ios</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold">Apple Pay</p>
+</div>
+<div class="size-5 rounded-full border border-slate-300"></div>
+</label>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="bg-white dark:bg-slate-900 p-4 rounded-xl shadow-sm border border-primary/5 flex flex-col gap-3">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Subtotal</span>
+<span class="font-medium">$32.99</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Delivery Fee</span>
+<span class="font-medium">$2.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Taxes</span>
+<span class="font-medium">$2.50</span>
+</div>
+<div class="flex justify-between text-sm text-green-600 font-medium">
+<span>Discount</span>
+<span>-$5.00</span>
+</div>
+<div class="h-px bg-primary/10 my-1"></div>
+<div class="flex justify-between items-center">
+<span class="font-bold text-lg">Total</span>
+<span class="font-bold text-xl text-primary">$32.49</span>
+</div>
+</section>
+</main>
+<!-- Sticky Footer -->
+<footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-primary/10">
+<button onclick="toggleOrderModeSheet()" class="w-full bg-primary text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span>Place Order</span>
+<span class="text-white/80">•</span>
+<span>$32.49</span>
+</button>
+</footer>
+</div>
+<!-- Order Mode Bottom Sheet -->
+<div id="orderModeSheet" class="fixed inset-0 z-[60] hidden">
+<div onclick="toggleOrderModeSheet()" class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-slate-900 rounded-t-3xl p-6 shadow-2xl transform translate-y-full transition-transform duration-300 ease-out" id="sheetContent">
+<div class="w-12 h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full mx-auto mb-8"></div>
+<h3 class="text-xl font-extrabold mb-6 text-center">How would you like to order?</h3>
+<div class="flex flex-col gap-4">
+<button onclick="window.location.href='delivery.html'" class="flex items-center gap-4 p-4 rounded-2xl bg-primary/5 hover:bg-primary/10 transition-all group">
+<div class="bg-primary/10 text-primary p-3 rounded-xl group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined !text-3xl">delivery_dining</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-bold text-lg">Delivery</p>
+<p class="text-xs text-slate-500">Doorstep delivery in 20-30 min</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-all">chevron_right</span>
+</button>
+<button onclick="window.location.href='takeaway.html'" class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all group">
+<div class="bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 p-3 rounded-xl group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined !text-3xl">takeout_dining</span>
+</div>
+<div class="flex-1 text-left">
+<p class="font-bold text-lg">Takeaway</p>
+<p class="text-xs text-slate-500">Pickup from store at your convenience</p>
+</div>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-all">chevron_right</span>
+</button>
+<!-- Booking removed for checkout -->
+</div>
+<button onclick="toggleOrderModeSheet()" class="w-full mt-6 py-4 text-slate-500 font-bold text-sm text-center">Cancel</button>
+</div>
+</div>
+<script>
+    function toggleOrderModeSheet() {
+        const sheet = document.getElementById('orderModeSheet');
+        const content = document.getElementById('sheetContent');
+        if (sheet.classList.contains('hidden')) {
+            sheet.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('translate-y-full');
+            }, 10);
+        } else {
+            content.classList.add('translate-y-full');
+            setTimeout(() => {
+                sheet.classList.add('hidden');
+            }, 300);
+        }
+    }
+</script>
+</body></html>

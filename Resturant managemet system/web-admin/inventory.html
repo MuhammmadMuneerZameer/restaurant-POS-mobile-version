@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e11d48",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101322",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <title>Gusto Admin - Inventory</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .active-nav { background-color: rgba(225, 29, 72, 0.1); color: #e11d48; border-right: 4px solid #e11d48; }
+        .sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex items-center gap-3">
+                <div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">restaurant</span>
+                </div>
+                <div>
+                    <h1 class="text-slate-900 dark:text-white font-bold text-lg leading-tight italic">Gusto <span class="text-primary italic">Admin</span></h1>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs">SaaS Management</p>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="dashboard.html">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="orders.html">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <span class="text-sm font-medium">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="menu.html">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="text-sm font-medium">Menu Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg active-nav" href="inventory.html">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="text-sm font-bold">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reservations.html">
+                <span class="material-symbols-outlined">event_seat</span>
+                <span class="text-sm font-medium">Reservations</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="customers.html">
+                <span class="material-symbols-outlined">group</span>
+                <span class="text-sm font-medium">Customers</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="staff.html">
+                <span class="material-symbols-outlined">badge</span>
+                <span class="text-sm font-medium">Staff Management</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="reports.html">
+                <span class="material-symbols-outlined">bar_chart</span>
+                <span class="text-sm font-medium">Reports & Analytics</span>
+            </a>
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="deals.html">
+                <span class="material-symbols-outlined">sell</span>
+                <span class="text-sm font-medium">Deals & Discounts</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-slate-200 dark:border-slate-800">
+            <button onclick="location.href='login.html'" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-sm font-bold">logout</span>
+                <span class="text-sm font-bold">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity"></div>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="h-20 flex items-center justify-between px-4 md:px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+            <div class="flex items-center gap-4 md:gap-8 flex-1">
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-all active:scale-90">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-slate-900 dark:text-white font-bold text-lg md:text-xl whitespace-nowrap overflow-hidden text-ellipsis">Inventory</h2>
+                <div class="relative max-w-md w-full hidden sm:block">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+                    <input type="text" placeholder="Search..." class="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 outline-none">
+                </div>
+            </div>
+            <div class="flex items-center gap-2 md:gap-6 ml-4">
+                <button class="bg-primary hover:bg-primary/90 text-white p-2.5 md:px-6 md:py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all shadow-lg shadow-primary/20 active:scale-95">
+                    <span class="material-symbols-outlined text-sm font-bold">add_box</span> <span class="hidden md:inline">Add Inventory</span>
+                </button>
+                <div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-2 hidden md:block"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden md:block">
+                        <p class="text-sm font-black text-slate-900 dark:text-white leading-tight">Oneeb Arif</p>
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-0.5">Store Manager</p>
+                    </div>
+                    <div class="size-10 md:size-11 rounded-full overflow-hidden bg-slate-100 flex items-center justify-center border-2 border-white dark:border-slate-700 shadow-sm relative group cursor-pointer hover:scale-105 transition-all">
+                        <img src="assets/profiles/oneeb.jpg" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-4 md:p-8 bg-slate-50/50 dark:bg-background-dark">
+            <div class="max-w-7xl mx-auto space-y-8">
+                <!-- KPI Status Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 relative overflow-hidden group hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="size-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-2xl">inventory_2</span>
+                            </div>
+                            <span class="text-[10px] font-black text-primary bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg border border-emerald-100 dark:border-emerald-800">+12%</span>
+                        </div>
+                        <p class="text-slate-400 dark:text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Total Items</p>
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">1,284</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 relative overflow-hidden group hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="size-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-2xl font-black">warning</span>
+                            </div>
+                            <span class="text-[10px] font-black text-primary bg-primary/10 px-2 py-1 rounded-lg border border-primary/20">Action Needed</span>
+                        </div>
+                        <p class="text-slate-400 dark:text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Low Stock Alert</p>
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">24</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 relative overflow-hidden group hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="size-12 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-600 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-2xl font-black">block</span>
+                            </div>
+                            <span class="text-[10px] font-black text-white bg-primary px-2 py-1 rounded-lg">Urgent</span>
+                        </div>
+                        <p class="text-slate-400 dark:text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Out of Stock</p>
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">08</h3>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 relative overflow-hidden group hover:shadow-md transition-all">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="size-12 bg-slate-50 dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-400">Updated Just Now</span>
+                        </div>
+                        <p class="text-slate-400 dark:text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Total Stock Value</p>
+                        <h3 class="text-3xl font-black text-slate-900 dark:text-white">PKR 42,560</h3>
+                    </div>
+                </div>
+
+                <!-- Inventory Table -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="p-8 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <h4 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">Inventory Overview</h4>
+                        <div class="flex gap-3">
+                            <button class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 text-xs font-bold hover:bg-slate-50 transition-all active:scale-95">Export CSV</button>
+                            <button class="px-5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold hover:bg-slate-100 transition-all active:scale-95">History</button>
+                        </div>
+                    </div>
+                        <div class="overflow-x-auto w-full">
+                            <table class="w-full text-left border-collapse min-w-[800px]">
+                            <thead>
+                                <tr class="bg-slate-50/50 dark:bg-slate-800/50 text-slate-400 text-[11px] font-black uppercase tracking-widest border-b border-slate-100 dark:border-slate-800">
+                                    <th class="px-8 py-5">Ingredient Name</th>
+                                    <th class="px-8 py-5">Category</th>
+                                    <th class="px-8 py-5">Stock Level</th>
+                                    <th class="px-8 py-5">Min. Level</th>
+                                    <th class="px-8 py-5">Supplier</th>
+                                    <th class="px-8 py-5">Status</th>
+                                    <th class="px-8 py-5 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-50 dark:divide-slate-800/50">
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all cursor-pointer group">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                                                <span class="material-symbols-outlined text-xl">kebab_dining</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-black text-slate-900 dark:text-white">Premium Ribeye Steak</p>
+                                                <p class="text-[11px] font-semibold text-slate-400">ID: INV-00124</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter">Meat</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1.5 min-w-[120px]">
+                                            <div class="flex justify-between text-[10px] font-black uppercase tracking-tighter">
+                                                <span class="text-primary">45 kg</span>
+                                                <span class="text-slate-300">/ 100 kg</span>
+                                            </div>
+                                            <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                                <div class="h-full bg-primary w-[45%] rounded-full"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">20 kg</p>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-black text-slate-700 dark:text-slate-300 text-ellipsis overflow-hidden max-w-[150px] whitespace-nowrap">Prime Cuts Ltd.</p>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-1.5">
+                                            <div class="size-1.5 rounded-full bg-slate-400"></div>
+                                            <span class="text-[10px] font-black text-slate-500 uppercase">In Stock</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <button class="p-2 text-slate-300 hover:text-primary transition-all active:scale-95">
+                                            <span class="material-symbols-outlined text-xl font-black">edit</span>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all cursor-pointer group">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                                                <span class="material-symbols-outlined text-xl">nutrition</span>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <p class="text-sm font-black text-slate-900 dark:text-white">Organic Tomatoes</p>
+                                                    <span class="material-symbols-outlined text-primary text-sm font-black">warning</span>
+                                                </div>
+                                                <p class="text-[11px] font-semibold text-slate-400">ID: INV-00432</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter">Vegetables</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1.5 min-w-[120px]">
+                                            <div class="flex justify-between text-[10px] font-black uppercase tracking-tighter">
+                                                <span class="text-primary">8 kg</span>
+                                                <span class="text-slate-300">/ 50 kg</span>
+                                            </div>
+                                            <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                                <div class="h-full bg-primary w-[16%] rounded-full"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">15 kg</p>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-black text-slate-700 dark:text-slate-300 text-ellipsis overflow-hidden max-w-[150px] whitespace-nowrap">Green Valley Farms</p>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-1.5 px-2 py-1 bg-primary/10 rounded-lg border border-primary/20 w-fit">
+                                            <div class="size-1.5 rounded-full bg-primary"></div>
+                                            <span class="text-[10px] font-black text-primary uppercase">Low Stock</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <button class="p-2 text-slate-300 hover:text-primary transition-colors">
+                                            <span class="material-symbols-outlined text-xl">edit</span>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-all cursor-pointer group">
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-4">
+                                            <div class="size-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+                                                <span class="material-symbols-outlined text-xl">water_drop</span>
+                                            </div>
+                                            <div>
+                                                <div class="flex items-center gap-2">
+                                                    <p class="text-sm font-black text-slate-900 dark:text-white">Fresh Whole Milk</p>
+                                                    <span class="material-symbols-outlined text-primary text-sm font-black">block</span>
+                                                </div>
+                                                <p class="text-[11px] font-semibold text-slate-400">ID: INV-00987</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-tighter">Dairy</span>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="space-y-1.5 min-w-[120px]">
+                                            <div class="flex justify-between text-[10px] font-black uppercase tracking-tighter">
+                                                <span class="text-red-600">0 L</span>
+                                                <span class="text-slate-300">/ 60 L</span>
+                                            </div>
+                                            <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                                <div class="h-full bg-red-500 w-[0%] rounded-full"></div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-semibold text-slate-600 dark:text-slate-400">10 L</p>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <p class="text-sm font-black text-slate-700 dark:text-slate-300 text-ellipsis overflow-hidden max-w-[150px] whitespace-nowrap">Pure Dairy Corp</p>
+                                    </td>
+                                    <td class="px-8 py-6">
+                                        <div class="flex items-center gap-1.5 px-2 py-1 bg-primary text-white rounded-lg w-fit shadow-md shadow-primary/10">
+                                            <div class="size-1.5 rounded-full bg-white"></div>
+                                            <span class="text-[10px] font-black uppercase">Out of Stock</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-8 py-6 text-right">
+                                        <button class="p-2 text-slate-300 hover:text-primary transition-colors">
+                                            <span class="material-symbols-outlined text-xl">edit</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                <p>© 2024 Gusto Admin Management System</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-primary transition-colors">Terms of Service</a>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    }
+</script>
+</body>
+</html>

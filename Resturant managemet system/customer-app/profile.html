@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<script>
+    (function() {
+        const theme = localStorage.getItem('theme') || 'light';
+        if (theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+        }
+    })();
+</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec3713",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221310",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-md mx-auto bg-white dark:bg-background-dark min-h-screen flex flex-col pb-24">
+<!-- Header -->
+<div class="flex items-center px-6 py-4 justify-between sticky top-0 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md z-10">
+<h1 class="text-xl font-bold tracking-tight">Profile</h1>
+<div class="flex items-center gap-3">
+<button onclick="window.location.href='cart.html'" class="relative flex items-center justify-center size-10 rounded-full bg-slate-100 dark:bg-slate-800">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">shopping_basket</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[8px] font-bold text-white border-2 border-background-light dark:border-background-dark">2</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">settings</span>
+</button>
+</div>
+</div>
+<!-- Hero Section -->
+<div class="px-6 py-4 flex flex-col items-center">
+<div class="relative group">
+<div class="w-28 h-28 rounded-full border-4 border-primary/10 p-1">
+<img alt="User Avatar" class="w-full h-full rounded-full object-cover" data-alt="Professional headshot of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApoUGIcEpM6u6HsFNwitwQlz4VUAcMkOKDN5Qspnp00yta-XqBblm7vSKapN-IjS2aXwZi4d0DNqGdB-hbaM6xlnz4mp3mR5d0zlaTXnVERoekyn2-oxXZ0GIxvIFd4eEecKBK0tkcuBTqUQK1ostiDSP-1fJva2t9GeRlivCIXJTYS8gYeLZMRNFbsT-JnZgxDlU8aFhq0EsqnisH2TxpQlYlNuls96HDtvsLym9U2piDIy9cKD7IjStJPla3_GeNO1MH8GIVEyM"/>
+</div>
+<button class="absolute bottom-0 right-0 bg-primary text-white p-1.5 rounded-full border-2 border-white dark:border-background-dark shadow-lg">
+<span class="material-symbols-outlined text-sm block">edit</span>
+</button>
+</div>
+<div class="mt-4 text-center">
+<h2 class="text-2xl font-bold">Alex Johnson</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm">alex.j@example.com</p>
+</div>
+<button class="mt-6 w-full py-3 px-6 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold text-sm hover:bg-slate-200 transition-colors">
+                Edit Profile
+            </button>
+</div>
+<!-- Rewards Section -->
+<div class="px-6 py-4">
+<div class="bg-primary/5 dark:bg-primary/10 border border-primary/10 rounded-xl p-5">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-primary text-xs font-bold uppercase tracking-wider">Loyalty Rewards</p>
+<h3 class="text-2xl font-bold mt-1">1,250 pts</h3>
+</div>
+<button class="bg-primary text-white px-4 py-2 rounded-full text-xs font-bold shadow-md shadow-primary/20">
+                        View Coupons
+                    </button>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-medium">
+<span class="text-slate-600 dark:text-slate-400">Next tier: Gold</span>
+<span class="text-primary">750 pts to go</span>
+</div>
+<div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 62.5%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Account Section -->
+<div class="px-6 py-4">
+<h3 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1">Account</h3>
+<div class="space-y-1">
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group" href="tracking.html">
+<div class="w-10 h-10 rounded-full bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<span class="flex-1 font-medium">My Orders</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group" href="tracking.html">
+<div class="w-10 h-10 rounded-full bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">history</span>
+</div>
+<span class="flex-1 font-medium">Order History</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group" href="#">
+<div class="w-10 h-10 rounded-full bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<span class="flex-1 font-medium">Saved Addresses</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group" href="#">
+<div class="w-10 h-10 rounded-full bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">credit_card</span>
+</div>
+<span class="flex-1 font-medium">Payment Methods</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group" href="reservation.html">
+<div class="w-10 h-10 rounded-full bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">event_seat</span>
+</div>
+<span class="flex-1 font-medium">Table Reservations</span>
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary transition-colors">chevron_right</span>
+</a>
+</div>
+</div>
+<!-- Settings Section -->
+<div class="px-6 py-4">
+<h3 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1">Settings</h3>
+<div class="space-y-1">
+<div class="flex items-center gap-4 p-3 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<span class="flex-1 font-medium">Notifications</span>
+<div class="w-12 h-6 bg-primary rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-white rounded-full absolute right-1"></div>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">language</span>
+</div>
+<span class="flex-1 font-medium">Language</span>
+<span class="text-sm text-slate-500">English</span>
+</div>
+<div class="flex items-center gap-4 p-3 rounded-xl">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<span class="flex-1 font-medium">Dark Mode</span>
+<div id="theme-toggle" class="w-12 h-6 bg-slate-200 dark:bg-primary rounded-full relative p-1 cursor-pointer transition-colors duration-300">
+<div class="w-4 h-4 bg-white rounded-full absolute transition-all duration-300 left-1 dark:left-7"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Support Section -->
+<div class="px-6 py-4">
+<h3 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1">Support</h3>
+<div class="space-y-1">
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" href="#">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">help</span>
+</div>
+<span class="flex-1 font-medium">Help &amp; Support</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" href="#">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">call</span>
+</div>
+<span class="flex-1 font-medium">Contact Restaurant</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" href="#">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<span class="flex-1 font-medium">FAQ</span>
+</a>
+</div>
+</div>
+<!-- Security Section -->
+<div class="px-6 py-4 mb-6">
+<h3 class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-3 ml-1">Security</h3>
+<div class="space-y-1">
+<a class="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" href="#">
+<div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<span class="flex-1 font-medium">Change Password</span>
+</a>
+<button onclick="window.location.href='login.html'" class="w-full flex items-center gap-4 p-3 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors text-red-600">
+<div class="w-10 h-10 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
+<span class="material-symbols-outlined">logout</span>
+</div>
+<span class="flex-1 font-bold text-left">Logout</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background-light dark:bg-background-dark/95 border-t border-slate-200 dark:border-white/10 backdrop-blur-xl px-4 pb-6 pt-3 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="home.html">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="menu.html">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Browse</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="deals.html">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-[10px] font-medium">Deals</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-slate-500" href="tracking.html">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="profile.html">
+<span class="material-symbols-outlined fill-1">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+</div>
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        if (isDark) {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            localStorage.setItem('theme', 'dark');
+        }
+    });
+</script>
+</body></html>
